@@ -80,6 +80,7 @@ function atualizar() {
   const indicador = manifesto.indicadores.find((i) => i.id === estado.i);
   $("territorio-atual").textContent = territorio.nome;
   $("titulo-pagina").textContent = `Violência ${preposicao(territorio)} ${territorio.nome}`;
+  $("titulo-pagina").classList.toggle("titulo-longo", territorio.nome.length > 16);
   document.title = `${territorio.nome} · Dados da Violência em Santa Catarina`;
 
   const tipo = { brasil: "País", uf: "Estado", municipio: "Município de Santa Catarina" }[territorio.tipo];

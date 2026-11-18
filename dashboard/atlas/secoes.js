@@ -254,6 +254,7 @@ export function iniciarSecoes({ manifesto, territorioPorId, definirEstado, obter
 
     const botao = tag("button", "card");
     botao.type = "button";
+    botao.dataset.fonte = ind.fonte.split(" ")[0];
     botao.append(
       tag("p", "card-source", `${ind.fonte} · ${ind.base_territorial}`),
       tag("h3", "card-title", config.titulo),
