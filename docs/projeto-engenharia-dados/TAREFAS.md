@@ -36,7 +36,7 @@ Backlog de origem: `README.md` desta pasta (entregas 1 a 8).
 | T27 | Resumo do Gate C com evidências (`docs/projeto-engenharia-dados/gate-c.md`) e teto de 2 rodadas de revisão para tarefas só de documentação (regra 9 do `AGENTS.md`) | Claude | tarefa/t27-resumo-gate-c | integrada | pedido do dono em 17/11/2026 |
 | T28 | Registrar o custo observado da AWS e a decisão sobre o e-mail nos metadados Git | Claude | tarefa/t28-custo-observado | integrada | T27; leitura do dono |
 | T29 | Registrar a confirmação do Gate C e liberar a T07 | Claude | tarefa/t29-gate-c-confirmado | em revisão | T28; confirmação do dono |
-| T30 | Redesign visual do site público `dashboard/atlas` (tokens, tipografia, grid modular, acessibilidade) | Claude | tarefa/t30-redesign-site | proposta | pedido do dono em 17/11/2026 |
+| T30 | Redesign visual do site público `dashboard/atlas` (tokens, tipografia, grid modular, acessibilidade) | Claude | tarefa/t30-redesign-site | em execução | pedido do dono em 17/11/2026 |
 | T06 | Laboratório AWS (entrega 7) | Claude | tarefa/t06-aws | integrada (parcial) | T12, estimativa de custo, aprovação do dono |
 | T07 | Demo profissional (entrega 8) | Codex (`executor-tarefa`) | tarefa/t07-demo | aprovada | Gate C confirmado em 17/11/2026 |
 
@@ -631,7 +631,14 @@ integração (ignorado pelo Git; não apagar nem versionar).
   `.github/`, nem os números publicados.
 - **Fluxo:** proposta curta ao dono antes de implementar; revisão independente; o merge fica com o dono,
   pois o PR altera o site publicado.
-- **Entrega:** pendente (proposta em elaboração).
+- **Direção aprovada (17/11/2026):** "dossiê de dados em formato de revista", síntese de três
+  referências do Behance: Envasando la noticia (base preto e branco, grade rígida, fios em vez de
+  caixas), Dispositivo de noticias (título condensado em caixa alta, coluna lateral "Como ler",
+  frase-chave grifada, rótulo vertical) e Telefe Noticias (três círculos das fontes, setas, pílulas,
+  um único azul usado só em dado e ação). A primeira proposta, com faixas azuis, foi descartada.
+- **Validação por partes:** cada peça é mostrada ao dono antes da seguinte. Ordem: abertura do
+  Panorama; mapa de Municípios; demais seções.
+- **Entrega:** pendente.
 
 ## T07 Demo profissional
 
