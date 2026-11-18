@@ -36,6 +36,7 @@ Backlog de origem: `README.md` desta pasta (entregas 1 a 8).
 | T27 | Resumo do Gate C com evidências (`docs/projeto-engenharia-dados/gate-c.md`) e teto de 2 rodadas de revisão para tarefas só de documentação (regra 9 do `AGENTS.md`) | Claude | tarefa/t27-resumo-gate-c | integrada | pedido do dono em 17/11/2026 |
 | T28 | Registrar o custo observado da AWS e a decisão sobre o e-mail nos metadados Git | Claude | tarefa/t28-custo-observado | integrada | T27; leitura do dono |
 | T29 | Registrar a confirmação do Gate C e liberar a T07 | Claude | tarefa/t29-gate-c-confirmado | em revisão | T28; confirmação do dono |
+| T30 | Redesign visual do site público `dashboard/atlas` (tokens, tipografia, grid modular, acessibilidade) | Claude | tarefa/t30-redesign-site | proposta | pedido do dono em 17/11/2026 |
 | T06 | Laboratório AWS (entrega 7) | Claude | tarefa/t06-aws | integrada (parcial) | T12, estimativa de custo, aprovação do dono |
 | T07 | Demo profissional (entrega 8) | Codex (`executor-tarefa`) | tarefa/t07-demo | aprovada | Gate C confirmado em 17/11/2026 |
 
@@ -616,6 +617,21 @@ integração (ignorado pelo Git; não apagar nem versionar).
   de autoria; as inconsistências foram corrigidas neste commit, e o PR será integrado por squash
   para que o commit anterior com `Co-Authored-By` não entre no histórico da `develope`.
 - **Pendente:** segunda rodada curta de revisão, CI verde e merge.
+
+## T30 Redesign visual do site público
+
+- **Dono:** Claude (sessão de design). **Branch:** `tarefa/t30-redesign-site`, a partir da `develope`.
+  **Arquivos permitidos:** `dashboard/atlas/index.html`, `styles.css`, `app.js`, `secoes.js`,
+  `graficos.js`, `dados.js` (somente apresentação, sem tocar em números ou na lógica de dados),
+  `dashboard/atlas/fonts/` e novos assets visuais (SVG) em `dashboard/atlas/`, mais esta linha e seção.
+- **Escopo:** sistema visual coerente (paleta em tokens, tipografia com hierarquia forte, grid modular,
+  setas/ícones e padrões geométricos discretos, componentes consistentes), inspirado na identidade de
+  telejornal do Telefe Noticias (Behance), adaptado ao tema sensível: tom sério, WCAG AA, responsivo.
+- **Não altera:** `dashboard/atlas/data`, `dashboard/atlas/downloads`, `data/gold`, `pipeline/`, `infra/`,
+  `.github/`, nem os números publicados.
+- **Fluxo:** proposta curta ao dono antes de implementar; revisão independente; o merge fica com o dono,
+  pois o PR altera o site publicado.
+- **Entrega:** pendente (proposta em elaboração).
 
 ## T07 Demo profissional
 
