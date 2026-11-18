@@ -6,7 +6,7 @@
   <meta name="description" content="Dados da violência em Santa Catarina: fontes públicas integradas de saúde, segurança pública e contexto social, por município.">
   <meta name="color-scheme" content="light dark">
   <title>Dados da Violência em Santa Catarina</title>
-  <link rel="stylesheet" href="styles.css?v=20261117d">
+  <link rel="stylesheet" href="styles.css?v=20261117f">
   <script>
     try {
       var tema = localStorage.getItem("atlas-tema");
@@ -114,9 +114,11 @@
     </section>
 
     <section class="atlas-section" id="municipios">
-      <p class="kicker">Municípios</p>
-      <h2>Comparação entre municípios de Santa Catarina</h2>
-      <p class="section-dek">A taxa de três anos é o padrão para reduzir oscilações em municípios pequenos. O número absoluto permanece visível.</p>
+      <header class="secao-cabeca">
+        <p class="chapeu">Municípios</p>
+        <h2>Comparação entre municípios de Santa Catarina</h2>
+        <p class="section-dek">A taxa de três anos é o padrão para reduzir oscilações em municípios pequenos. O número absoluto permanece visível.</p>
+      </header>
       <div class="map-controls" id="controles-mapa"></div>
       <div class="map-notice" id="aviso-mapa" role="note" hidden></div>
       <div class="map-layout" id="conteudo-mapa">
@@ -126,7 +128,7 @@
           <div class="map-legend" id="legenda-mapa"></div>
         </div>
         <aside class="ranking-panel" aria-labelledby="titulo-ranking">
-          <p class="kicker">Taxas mais altas</p>
+          <p class="chapeu">Taxas mais altas</p>
           <h3 id="titulo-ranking">Ranking municipal</h3>
           <ol class="ranking-list" id="ranking-mapa"></ol>
           <p class="small">Só entram municípios com pelo menos 5 registros no período selecionado.</p>
@@ -242,6 +244,6 @@
     </div>
   </footer>
 
-  <script type="module" src="app.js?v=20261117d"></script>
+  <script type="module" src="app.js?v=20261117f"></script>
 </body>
 </html>
