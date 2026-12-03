@@ -6,7 +6,7 @@
   <meta name="description" content="Dados da violência em Santa Catarina: fontes públicas integradas de saúde, segurança pública e contexto social, por município.">
   <meta name="color-scheme" content="light dark">
   <title>Dados da Violência em Santa Catarina</title>
-  <link rel="stylesheet" href="styles.css?v=20261202l">
+  <link rel="stylesheet" href="styles.css?v=20261202o">
   <script>
     try {
       var tema = localStorage.getItem("atlas-tema");
@@ -223,12 +223,14 @@
     </section>
 
     <section class="atlas-section" id="dados-metodos">
-      <p class="kicker">Dados e métodos</p>
-      <h2>Fontes, regras e downloads</h2>
+      <header class="secao-cabeca">
+        <p class="chapeu">Dados e métodos</p>
+        <h2>Fontes, regras e downloads</h2>
+      </header>
       <div class="method-grid">
-        <article><h3>SIM</h3><p>Óbitos pela residência da vítima. Agressões não equivalem automaticamente a feminicídio ou homicídio doloso policial.</p></article>
-        <article><h3>SINAN</h3><p>Notificações de saúde pela residência. Uma notificação pode conter mais de um tipo de violência.</p></article>
-        <article><h3>Sinesp VDE</h3><p>Registros policiais pelo local do fato. A classificação e a cobertura municipal variam conforme o evento.</p></article>
+        <article data-fonte="SIM"><h3><span class="fonte-glyph" aria-hidden="true"></span>SIM</h3><p>Óbitos pela residência da vítima. Agressões não equivalem automaticamente a feminicídio ou homicídio doloso policial.</p></article>
+        <article data-fonte="SINAN"><h3><span class="fonte-glyph" aria-hidden="true"></span>SINAN</h3><p>Notificações de saúde pela residência. Uma notificação pode conter mais de um tipo de violência.</p></article>
+        <article data-fonte="Sinesp"><h3><span class="fonte-glyph" aria-hidden="true"></span>Sinesp VDE</h3><p>Registros policiais pelo local do fato. A classificação e a cobertura municipal variam conforme o evento.</p></article>
         <article><h3>IBGE e Censo 2022</h3><p>Em 2025, a população total municipal é oficial. A população por sexo é estimada aplicando a proporção de 2024 à população total de 2025.</p></article>
         <article><h3>RAIS</h3><p>Vínculos formais de trabalho, remuneração e participação feminina. Raça ou cor é usada somente em 2024 e 2025.</p></article>
         <article><h3>Critério municipal</h3><p>Mapas e rankings exigem pelo menos cinco registros. A visualização padrão acumula três anos.</p></article>
@@ -246,9 +248,12 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <p>Fontes: SINAN, SIM, Sinesp VDE, IBGE, Censo 2022 e RAIS.</p>
-      <p>SIM e SINAN usam residência. O Sinesp usa local do fato.</p>
+    <div class="wrap rodape">
+      <p class="rodape-marca">Dados da violência <span>em Santa Catarina</span></p>
+      <div class="rodape-texto">
+        <p>Fontes: SINAN, SIM, Sinesp VDE, IBGE, Censo 2022 e RAIS.</p>
+        <p>SIM e SINAN usam residência. O Sinesp usa local do fato.</p>
+      </div>
     </div>
   </footer>
 
