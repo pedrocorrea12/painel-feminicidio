@@ -36,7 +36,7 @@ Backlog de origem: `README.md` desta pasta (entregas 1 a 8).
 | T27 | Resumo do Gate C com evidências (`docs/projeto-engenharia-dados/gate-c.md`) e teto de 2 rodadas de revisão para tarefas só de documentação (regra 9 do `AGENTS.md`) | Claude | tarefa/t27-resumo-gate-c | integrada | pedido do dono em 17/11/2026 |
 | T28 | Registrar o custo observado da AWS e a decisão sobre o e-mail nos metadados Git | Claude | tarefa/t28-custo-observado | integrada | T27; leitura do dono |
 | T29 | Registrar a confirmação do Gate C e liberar a T07 | Claude | tarefa/t29-gate-c-confirmado | em revisão | T28; confirmação do dono |
-| T30 | Redesign visual do site público `dashboard/atlas` (tokens, tipografia, grid modular, acessibilidade) | Claude | tarefa/t30-redesign-site | em execução | pedido do dono em 17/11/2026 |
+| T30 | Redesign visual do site público `dashboard/atlas` (tokens, tipografia, grid modular, acessibilidade) | Claude | tarefa/t30-redesign-site | em revisão | pedido do dono em 17/11/2026 |
 | T06 | Laboratório AWS (entrega 7) | Claude | tarefa/t06-aws | integrada (parcial) | T12, estimativa de custo, aprovação do dono |
 | T07 | Demo profissional (entrega 8) | Codex (`executor-tarefa`) | tarefa/t07-demo | aprovada | Gate C confirmado em 17/11/2026 |
 
@@ -638,7 +638,27 @@ integração (ignorado pelo Git; não apagar nem versionar).
   um único azul usado só em dado e ação). A primeira proposta, com faixas azuis, foi descartada.
 - **Validação por partes:** cada peça é mostrada ao dono antes da seguinte. Ordem: abertura do
   Panorama; mapa de Municípios; demais seções.
-- **Entrega:** pendente.
+- **Entrega:** as sete seções (Panorama, Municípios, Comparar, Desigualdades, Mulheres,
+  Monitoramento, Dados e métodos) e o rodapé seguem o formato de revista, cada uma validada pelo
+  dono antes da seguinte. Padrões comuns: cabeçalho de seção com chapéu, título condensado e linha
+  fina; frase-chave grifada; números-índice; filete grosso no topo de cada bloco em vez de caixas;
+  círculos das fontes (SIM cheio, SINAN vazado, Sinesp meio cheio); pílulas e seletores
+  compartilhados. Em Comparar, as barras ganharam a linha de referência do Brasil e a posição no
+  ranking; nos painéis de Mulheres, o atributo `data-fonte` liga o painel ao círculo da fonte. Só
+  apresentação: nenhum número, arquivo de dados ou lógica de cálculo foi alterado.
+- **Ajustes sem rodada própria de validação:** navegação entre 761 e 1200px com fonte menor e
+  esmaecimento na borda (o item "Monitoramento" era cortado a 1024px); no modo escuro, os tokens
+  `--regua` e `--barra-neutra` suavizam os filetes grossos e as barras neutras, que ficavam claros
+  demais; a Barlow Condensed (OFL 1.1, repositório `jpt/barlow`, pesos 500, 600 e 700) passou a ser
+  servida de `dashboard/atlas/fonts/`, com a licença em `barlow-OFL.txt`, e o site deixou de chamar
+  o Google Fonts.
+- **Verificação:** pytest e Ruff verdes a cada commit; telas conferidas no desktop, em 1024px e em 390px
+  no tema claro; o tema escuro foi conferido seção a seção no desktop.
+- **Ressalva de autoria:** o commit `9b2bb51` traz a linha `Co-Authored-By`, contra a regra 5; o
+  histórico não foi reescrito e o PR pode ser integrado por squash, como na T29.
+- **Pedidos:** nenhum.
+- **Pendente:** revisão independente, PR para `develope` e merge pelo dono, pois o PR altera o site
+  publicado.
 
 ## T07 Demo profissional
 
