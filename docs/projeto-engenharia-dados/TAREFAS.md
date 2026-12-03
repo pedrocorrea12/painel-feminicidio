@@ -663,8 +663,10 @@ integração (ignorado pelo Git; não apagar nem versionar).
   (classe `sem-ref`); as barras invertidas entre as fontes no cabeçalho ficam fora da leitura de tela
   (`aria-hidden`); a barra de idade encolhe para o número caber (em 390px, um valor transbordava
   em dois indicadores do SINAN; depois da correção, nenhum).
-- **Pendente:** segunda rodada curta sobre as correções, PR para `develope` e merge pelo dono, pois o
-  PR altera o site publicado.
+- **Revisão independente (2ª rodada):** aprovada; os três achados foram dados como resolvidos.
+  Pendência registrada (baixa): perto do valor máximo, em telas estreitas, a barra de idade encolhe
+  para o número caber e deixa de ser estritamente proporcional; o número continua ao lado da barra.
+- **Pendente:** PR para `develope` e merge pelo dono, pois o PR altera o site publicado.
 
 ## T07 Demo profissional
 
