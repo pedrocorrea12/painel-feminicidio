@@ -301,13 +301,13 @@ a { color: var(--accent); }
 .secao-cabeca .section-dek { max-width: 46em; margin: .9rem 0 0; color: var(--ink); font-size: 1.05rem; }
 
 /* Pílulas em tinta nas seções já migradas */
-:is(#municipios, #comparar) .segmented { gap: .35rem; border: 0; background: transparent; overflow: visible; }
-:is(#municipios, #comparar) .segmented button { padding: .3rem .95rem; border: 1.5px solid var(--ink); border-radius: 999px; font-family: var(--titulo); font-size: .95rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
-:is(#municipios, #comparar) .segmented button:last-child { border-right: 1.5px solid var(--ink); }
-:is(#municipios, #comparar) .segmented button:hover { background: transparent; color: var(--azul); border-color: var(--azul); }
-:is(#municipios, #comparar) .segmented button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-:is(#municipios, #comparar) .select-field > span { font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-:is(#municipios, #comparar) .select-field select { padding-inline: 0; border-bottom: 2px solid var(--ink); background: transparent; font-size: .95rem; }
+:is(#municipios, #comparar, #monitoramento) .segmented { gap: .35rem; border: 0; background: transparent; overflow: visible; }
+:is(#municipios, #comparar, #monitoramento) .segmented button { padding: .3rem .95rem; border: 1.5px solid var(--ink); border-radius: 999px; font-family: var(--titulo); font-size: .95rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+:is(#municipios, #comparar, #monitoramento) .segmented button:last-child { border-right: 1.5px solid var(--ink); }
+:is(#municipios, #comparar, #monitoramento) .segmented button:hover { background: transparent; color: var(--azul); border-color: var(--azul); }
+:is(#municipios, #comparar, #monitoramento) .segmented button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+:is(#municipios, #comparar, #monitoramento) .select-field > span { font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+:is(#municipios, #comparar, #monitoramento) .select-field select { padding-inline: 0; border-bottom: 2px solid var(--ink); background: transparent; font-size: .95rem; }
 
 /* Comparação */
 .comparison-controls, .monitor-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem 1.1rem; margin-bottom: 1.2rem; }
@@ -459,6 +459,35 @@ a { color: var(--accent); }
 .women-attempt-table th, .women-attempt-table td { padding-block: .48rem; }
 .monitor-summary { margin-top: 1rem; }
 .monitor-table { margin-top: .7rem; }
+
+/* Monitoramento em formato de revista: números de índice e tabela mensal com 2026 em azul. */
+#monitoramento .monitor-summary { margin: 0 0 2.4rem; border-top: 1px solid var(--ink); border-bottom: 0; }
+#monitoramento .summary-metric { min-height: 0; padding: .8rem 1.2rem .4rem 0; border-right: 0; }
+#monitoramento .summary-metric + .summary-metric { padding-left: 1.2rem; border-left: 1px solid var(--line); }
+#monitoramento .summary-label { color: var(--ink); font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+#monitoramento .summary-value { margin: .35rem 0 .25rem; font-family: var(--titulo); font-size: clamp(2.4rem, 3.6vw, 3.3rem); font-weight: 700; line-height: .9; font-variant-numeric: tabular-nums; }
+#monitoramento .summary-focus .summary-value { color: var(--azul); }
+#monitoramento .summary-detail { font-size: .8rem; }
+#monitoramento .monitor-table { margin-top: 0; border-top: 5px solid var(--ink); font-size: .92rem; font-variant-numeric: tabular-nums; }
+#monitoramento .monitor-table th, #monitoramento .monitor-table td { padding: .55rem .6rem .55rem 0; }
+#monitoramento .monitor-table thead th { padding-top: .8rem; color: var(--ink); font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; border-bottom-color: var(--ink); }
+#monitoramento .monitor-table thead th:first-child { text-align: left; }
+#monitoramento .monitor-table tbody th { font-family: var(--titulo); font-size: 1.1rem; font-weight: 700; }
+#monitoramento .monitor-table td:last-child, #monitoramento .monitor-table th:last-child { padding-right: 0; font-family: var(--titulo); font-size: 1.1rem; font-weight: 700; }
+#monitoramento .monitor-table thead th:last-child { font-family: inherit; font-size: .68rem; font-weight: 600; }
+#monitoramento .monitor-table tbody tr:last-child { color: var(--azul); }
+#monitoramento .monitor-table tbody tr:last-child td { font-weight: 600; }
+#monitoramento .table-scroll > .small { margin-top: .9rem; color: var(--ink); font-size: .85rem; }
+@media (max-width: 760px) {
+  #monitoramento .monitor-summary { grid-template-columns: 1fr 1fr; }
+  #monitoramento .summary-metric, #monitoramento .summary-metric + .summary-metric { padding: .8rem .8rem .6rem 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  #monitoramento .summary-metric:nth-child(even) { padding-left: .8rem; border-left: 1px solid var(--line); }
+  #monitoramento .summary-label { min-height: 2.7em; }
+  #monitoramento .monitor-table { font-size: .8rem; }
+  #monitoramento .monitor-table th, #monitoramento .monitor-table td { padding-right: .3rem; }
+  #monitoramento .monitor-table thead th { letter-spacing: .04em; }
+  #monitoramento .monitor-table tbody th, #monitoramento .monitor-table td:last-child { font-size: .95rem; }
+}
 
 /* Métodos */
 .method-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); }
