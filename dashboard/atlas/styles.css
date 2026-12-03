@@ -1,4 +1,4 @@
-@import url("fonts/fonts.css?v=20261202q");
+@import url("fonts/fonts.css?v=20261202r");
 
 :root {
   color-scheme: light;
@@ -348,7 +348,8 @@ a { color: var(--accent); }
 #comparar .comparison-bar-salto { margin-top: 1.1rem; border-top: 1px dashed var(--muted); }
 #comparar .comparison-bar-rank { color: var(--muted); font-size: .78rem; font-variant-numeric: tabular-nums; text-align: right; }
 #comparar .comparison-bar-track { position: relative; height: .5rem; background: linear-gradient(to right, var(--barra-neutra) var(--bar), transparent var(--bar)); }
-#comparar .comparison-bar-track::after { content: ""; position: absolute; top: -.45rem; bottom: -.45rem; left: var(--ref, -10px); border-left: 1.5px solid var(--regua); }
+#comparar .comparison-bar-track::after { content: ""; position: absolute; top: -.45rem; bottom: -.45rem; left: var(--ref); border-left: 1.5px solid var(--regua); }
+#comparar .sem-ref .comparison-bar-track::after { display: none; }
 #comparar .comparison-bar-value { font-family: var(--titulo); font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
 #comparar .comparison-bar-focus { color: var(--azul); font-weight: 700; }
 #comparar .comparison-bar-focus .comparison-bar-rank { color: var(--azul); }
@@ -421,8 +422,8 @@ a { color: var(--accent); }
 #desigualdades .age-row { grid-template-columns: 6.6rem 1fr; padding: .4rem 0; border-top: 1px solid var(--line); }
 #desigualdades .age-label { font-size: .82rem; font-weight: 600; }
 #desigualdades .age-row-values { gap: .2rem; }
-#desigualdades .age-bar { display: flex; align-items: center; gap: .45rem; width: auto; min-width: 0; padding: 0; background: none; color: var(--azul); font-family: var(--titulo); font-size: .95rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; text-align: left; }
-#desigualdades .age-bar::before { content: ""; flex: 0 0 calc(var(--bar) * .88); height: .55rem; background: var(--azul); }
+#desigualdades .age-bar { display: flex; align-items: center; gap: .45rem; width: auto; min-width: 0; padding: 0; background: none; color: var(--azul); font-family: var(--titulo); font-size: .95rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; text-align: left; white-space: nowrap; }
+#desigualdades .age-bar::before { content: ""; flex: 0 1 calc(var(--bar) * .88); height: .55rem; background: var(--azul); }
 #desigualdades .age-bar-br { color: var(--muted); font-weight: 600; font-size: .85rem; }
 #desigualdades .age-bar-br::before { height: .3rem; background: var(--barra-neutra); }
 #desigualdades .analysis-note { margin-top: .9rem; padding-top: 0; border-top: 0; color: var(--ink); font-size: .85rem; }

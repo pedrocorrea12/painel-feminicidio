@@ -544,6 +544,7 @@ export function iniciarSecoes({ manifesto, territorioPorId, definirEstado, obter
     const barras = $("barras-comparacao");
     if (brasil) barras.style.setProperty("--ref", `${Math.min(brasil.taxa / maximo, 1) * 100}%`);
     else barras.style.removeProperty("--ref");
+    barras.classList.toggle("sem-ref", !brasil);
     let posicaoAnterior = 0;
     const linhasBarras = exibidas.map((linha) => {
       const posicao = ordenadas.indexOf(linha) + 1;

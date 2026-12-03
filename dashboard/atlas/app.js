@@ -1,4 +1,4 @@
-import { iniciarSecoes } from "./secoes.js?v=20261202b";
+import { iniciarSecoes } from "./secoes.js?v=20261202c";
 
 // Base do atlas: estado na URL, seletor de território, tema e navegação.
 // As seções de conteúdo escutam o evento "atlas:estado" (document) e leem
