@@ -36,6 +36,7 @@ Backlog de origem: `README.md` desta pasta (entregas 1 a 8).
 | T27 | Resumo do Gate C com evidências (`docs/projeto-engenharia-dados/gate-c.md`) e teto de 2 rodadas de revisão para tarefas só de documentação (regra 9 do `AGENTS.md`) | Claude | tarefa/t27-resumo-gate-c | integrada | pedido do dono em 17/11/2026 |
 | T28 | Registrar o custo observado da AWS e a decisão sobre o e-mail nos metadados Git | Claude | tarefa/t28-custo-observado | integrada | T27; leitura do dono |
 | T29 | Registrar a confirmação do Gate C e liberar a T07 | Claude | tarefa/t29-gate-c-confirmado | em revisão | T28; confirmação do dono |
+| T30 | Redesign visual do site público `dashboard/atlas` (tokens, tipografia, grid modular, acessibilidade) | Claude | tarefa/t30-redesign-site | em revisão | pedido do dono em 17/11/2026 |
 | T06 | Laboratório AWS (entrega 7) | Claude | tarefa/t06-aws | integrada (parcial) | T12, estimativa de custo, aprovação do dono |
 | T07 | Demo profissional (entrega 8) | Codex (`executor-tarefa`) | tarefa/t07-demo | aprovada | Gate C confirmado em 17/11/2026 |
 
@@ -616,6 +617,56 @@ integração (ignorado pelo Git; não apagar nem versionar).
   de autoria; as inconsistências foram corrigidas neste commit, e o PR será integrado por squash
   para que o commit anterior com `Co-Authored-By` não entre no histórico da `develope`.
 - **Pendente:** segunda rodada curta de revisão, CI verde e merge.
+
+## T30 Redesign visual do site público
+
+- **Dono:** Claude (sessão de design). **Branch:** `tarefa/t30-redesign-site`, a partir da `develope`.
+  **Arquivos permitidos:** `dashboard/atlas/index.html`, `styles.css`, `app.js`, `secoes.js`,
+  `graficos.js`, `dados.js` (somente apresentação, sem tocar em números ou na lógica de dados),
+  `dashboard/atlas/fonts/` e novos assets visuais (SVG) em `dashboard/atlas/`, mais esta linha e seção.
+- **Escopo:** sistema visual coerente (paleta em tokens, tipografia com hierarquia forte, grid modular,
+  setas/ícones e padrões geométricos discretos, componentes consistentes), inspirado na identidade de
+  telejornal do Telefe Noticias (Behance), adaptado ao tema sensível: tom sério, WCAG AA, responsivo.
+- **Não altera:** `dashboard/atlas/data`, `dashboard/atlas/downloads`, `data/gold`, `pipeline/`, `infra/`,
+  `.github/`, nem os números publicados.
+- **Fluxo:** proposta curta ao dono antes de implementar; revisão independente; o merge fica com o dono,
+  pois o PR altera o site publicado.
+- **Direção aprovada (17/11/2026):** "dossiê de dados em formato de revista", síntese de três
+  referências do Behance: Envasando la noticia (base preto e branco, grade rígida, fios em vez de
+  caixas), Dispositivo de noticias (título condensado em caixa alta, coluna lateral "Como ler",
+  frase-chave grifada, rótulo vertical) e Telefe Noticias (três círculos das fontes, setas, pílulas,
+  um único azul usado só em dado e ação). A primeira proposta, com faixas azuis, foi descartada.
+- **Validação por partes:** cada peça é mostrada ao dono antes da seguinte. Ordem: abertura do
+  Panorama; mapa de Municípios; demais seções.
+- **Entrega:** as sete seções (Panorama, Municípios, Comparar, Desigualdades, Mulheres,
+  Monitoramento, Dados e métodos) e o rodapé seguem o formato de revista, cada uma validada pelo
+  dono antes da seguinte. Padrões comuns: cabeçalho de seção com chapéu, título condensado e linha
+  fina; frase-chave grifada; números-índice; filete grosso no topo de cada bloco em vez de caixas;
+  círculos das fontes (SIM cheio, SINAN vazado, Sinesp meio cheio); pílulas e seletores
+  compartilhados. Em Comparar, as barras ganharam a linha de referência do Brasil e a posição no
+  ranking; nos painéis de Mulheres, o atributo `data-fonte` liga o painel ao círculo da fonte. Só
+  apresentação: nenhum número, arquivo de dados ou lógica de cálculo foi alterado.
+- **Ajustes sem rodada própria de validação:** navegação entre 761 e 1200px com fonte menor e
+  esmaecimento na borda (o item "Monitoramento" era cortado a 1024px); no modo escuro, os tokens
+  `--regua` e `--barra-neutra` suavizam os filetes grossos e as barras neutras, que ficavam claros
+  demais; a Barlow Condensed (OFL 1.1, repositório `jpt/barlow`, pesos 500, 600 e 700) passou a ser
+  servida de `dashboard/atlas/fonts/`, com a licença em `barlow-OFL.txt`, e o site deixou de chamar
+  o Google Fonts.
+- **Verificação:** pytest e Ruff verdes a cada commit; telas conferidas no desktop, em 1024px e em 390px
+  no tema claro; o tema escuro foi conferido seção a seção no desktop.
+- **Ressalva de autoria:** o commit `9b2bb51` traz a linha `Co-Authored-By`, contra a regra 5; o
+  histórico não foi reescrito e o PR pode ser integrado por squash, como na T29.
+- **Pedidos:** nenhum.
+- **Revisão independente (1ª rodada):** aprovada com ressalvas: escopo, apresentação, contraste,
+  fontes (SHA-256 idêntico ao `jpt/barlow`) e Entrega conferidos; pytest (130) e Ruff verdes. Três
+  achados baixos, corrigidos pelo autor: a linha do Brasil em Comparar some quando não há taxa BR
+  (classe `sem-ref`); as barras invertidas entre as fontes no cabeçalho ficam fora da leitura de tela
+  (`aria-hidden`); a barra de idade encolhe para o número caber (em 390px, um valor transbordava
+  em dois indicadores do SINAN; depois da correção, nenhum).
+- **Revisão independente (2ª rodada):** aprovada; os três achados foram dados como resolvidos.
+  Pendência registrada (baixa): perto do valor máximo, em telas estreitas, a barra de idade encolhe
+  para o número caber e deixa de ser estritamente proporcional; o número continua ao lado da barra.
+- **Pendente:** PR para `develope` e merge pelo dono, pois o PR altera o site publicado.
 
 ## T07 Demo profissional
 

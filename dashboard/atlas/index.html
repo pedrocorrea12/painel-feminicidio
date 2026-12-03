@@ -6,7 +6,7 @@
   <meta name="description" content="Dados da violência em Santa Catarina: fontes públicas integradas de saúde, segurança pública e contexto social, por município.">
   <meta name="color-scheme" content="light dark">
   <title>Dados da Violência em Santa Catarina</title>
-  <link rel="stylesheet" href="styles.css?v=20261106c">
+  <link rel="stylesheet" href="styles.css?v=20261202r">
   <script>
     try {
       var tema = localStorage.getItem("atlas-tema");
@@ -18,16 +18,9 @@
   <a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
 
   <header class="site-header">
-    <div class="top-rule"></div>
-    <div class="wrap header-inner">
-      <div class="publication">
-        <a href="#panorama-sc" class="publication-name">Dados da Violência em Santa Catarina</a>
-        <p>Fontes públicas integradas: SIM, SINAN, Sinesp, IBGE, Censo e RAIS</p>
-      </div>
-      <div class="header-meta">
-        <span>Atualizado em</span>
-        <strong id="meta-atualizado">carregando</strong>
-      </div>
+    <div class="wrap mast">
+      <a href="#panorama-sc" class="marca">Dados da violência <span>em Santa Catarina</span></a>
+      <p class="edicao">Atualizado em <strong id="meta-atualizado">carregando</strong><span class="edicao-fontes"> · SIM<span aria-hidden="true"> \</span> SINAN<span aria-hidden="true"> \</span> Sinesp<span aria-hidden="true"> \</span> IBGE<span aria-hidden="true"> \</span> Censo<span aria-hidden="true"> \</span> RAIS</span></p>
     </div>
   </header>
 
@@ -69,15 +62,30 @@
 
   <main id="conteudo" class="wrap">
     <section class="atlas-section" id="panorama-sc">
-      <p class="kicker">Panorama de Santa Catarina</p>
-      <h1 id="titulo-pagina">Violência em Santa Catarina</h1>
-      <p class="dek">Indicadores de violência letal, sexual e autoprovocada no estado e no município selecionado.</p>
-      <div class="notice" role="note"><strong class="notice-label">Nota metodológica</strong><span>SINAN registra notificações, SIM registra óbitos e Sinesp registra ocorrências policiais. Os valores não devem ser somados.</span></div>
-      <div class="filter-row">
+      <div class="abertura">
+        <div class="abertura-texto">
+          <p class="chapeu">Panorama</p>
+          <h1 id="titulo-pagina">Violência em Santa Catarina</h1>
+          <p class="dek">Indicadores de violência letal, sexual e autoprovocada no estado e no município selecionado.</p>
+        </div>
+        <aside class="como-ler" aria-labelledby="como-ler-titulo">
+          <h2 id="como-ler-titulo">Como ler</h2>
+          <dl>
+            <div data-fonte="SIM"><dt><span class="fonte-glyph" aria-hidden="true"></span>SIM</dt><dd>Óbitos, pela residência da vítima.</dd></div>
+            <div data-fonte="SINAN"><dt><span class="fonte-glyph" aria-hidden="true"></span>SINAN</dt><dd>Notificações de saúde, pela residência.</dd></div>
+            <div data-fonte="Sinesp"><dt><span class="fonte-glyph" aria-hidden="true"></span>Sinesp VDE</dt><dd>Ocorrências policiais, pelo local do fato.</dd></div>
+          </dl>
+          <p class="aviso" role="note">Cada fonte mede um fenômeno diferente. <mark>Os valores não devem ser somados.</mark></p>
+        </aside>
+      </div>
+      <div class="filter-row filtro-abertura">
         <span class="filter-label">Mostrar</span>
         <div id="controles-sexo-geral"></div>
       </div>
-      <div class="cards" id="cartoes" aria-live="polite"></div>
+      <div class="indice">
+        <p class="indice-rotulo" aria-hidden="true">Indicadores</p>
+        <div class="cards" id="cartoes" aria-live="polite"></div>
+      </div>
       <p class="small" id="nota-cartoes"></p>
       <p class="small">Valor e taxa do último ano consolidado com taxa disponível. Clique em um indicador para examinar sua evolução.</p>
 
@@ -106,9 +114,11 @@
     </section>
 
     <section class="atlas-section" id="municipios">
-      <p class="kicker">Municípios</p>
-      <h2>Comparação entre municípios de Santa Catarina</h2>
-      <p class="section-dek">A taxa de três anos é o padrão para reduzir oscilações em municípios pequenos. O número absoluto permanece visível.</p>
+      <header class="secao-cabeca">
+        <p class="chapeu">Municípios</p>
+        <h2>Comparação entre municípios de Santa Catarina</h2>
+        <p class="section-dek">A taxa de três anos é o padrão para reduzir oscilações em municípios pequenos. O número absoluto permanece visível.</p>
+      </header>
       <div class="map-controls" id="controles-mapa"></div>
       <div class="map-notice" id="aviso-mapa" role="note" hidden></div>
       <div class="map-layout" id="conteudo-mapa">
@@ -118,7 +128,7 @@
           <div class="map-legend" id="legenda-mapa"></div>
         </div>
         <aside class="ranking-panel" aria-labelledby="titulo-ranking">
-          <p class="kicker">Taxas mais altas</p>
+          <p class="chapeu">Taxas mais altas</p>
           <h3 id="titulo-ranking">Ranking municipal</h3>
           <ol class="ranking-list" id="ranking-mapa"></ol>
           <p class="small">Só entram municípios com pelo menos 5 registros no período selecionado.</p>
@@ -127,9 +137,11 @@
     </section>
 
     <section class="atlas-section" id="comparar">
-      <p class="kicker">Comparar</p>
-      <h2>Comparação com o Brasil e outras unidades da federação</h2>
-      <p class="section-dek">Compare o estado com a taxa do Brasil, a mediana das unidades da federação e outro estado. Para municípios, a referência é Santa Catarina.</p>
+      <header class="secao-cabeca">
+        <p class="chapeu">Comparar</p>
+        <h2>Comparação com o Brasil e outras unidades da federação</h2>
+        <p class="section-dek">Compare o estado com a taxa do Brasil, a mediana das unidades da federação e outro estado. Para municípios, a referência é Santa Catarina.</p>
+      </header>
       <div class="comparison-controls" id="controles-comparacao"></div>
       <div class="comparison-summary" id="resumo-comparacao" aria-live="polite"></div>
       <div class="comparison-grid">
@@ -146,9 +158,11 @@
     </section>
 
     <section class="atlas-section" id="desigualdades">
-      <p class="kicker">Desigualdades</p>
-      <h2>Sexo, idade, raça ou cor e trabalho</h2>
-      <p class="section-dek">Os recortes descrevem distribuições diferentes. Sexo, idade, raça ou cor e emprego não formam uma única população cruzada.</p>
+      <header class="secao-cabeca">
+        <p class="chapeu">Desigualdades</p>
+        <h2>Sexo, idade, raça ou cor e trabalho</h2>
+        <p class="section-dek">Os recortes descrevem distribuições diferentes. Sexo, idade, raça ou cor e emprego não formam uma única população cruzada.</p>
+      </header>
       <div class="inequality-grid">
         <article class="evidence-panel evidence-panel-wide">
           <p class="panel-number">01</p>
@@ -174,11 +188,13 @@
     </section>
 
     <section class="atlas-section women-section" id="mulheres">
-      <p class="kicker">Violência contra a mulher</p>
-      <h2>Notificações, mortes e registros policiais</h2>
-      <p class="section-dek">Cada fonte mede um fenômeno distinto. Os valores não são somados.</p>
+      <header class="secao-cabeca">
+        <p class="chapeu">Violência contra a mulher</p>
+        <h2>Notificações, mortes e registros policiais</h2>
+        <p class="section-dek">Cada fonte mede um fenômeno distinto. <mark class="destaque">Os valores não são somados.</mark></p>
+      </header>
       <div class="women-grid" id="resumo-mulheres" aria-live="polite"></div>
-      <p class="small">Nas taxas de 2025, a população por sexo é estimada aplicando a proporção de 2024 à população total oficial de 2025. Os dados do SINAN de 2025 são preliminares.</p>
+      <p class="small nota-mulheres">Nas taxas de 2025, a população por sexo é estimada aplicando a proporção de 2024 à população total oficial de 2025. Os dados do SINAN de 2025 são preliminares.</p>
       <div class="women-analysis-grid">
         <article class="women-analysis-card">
           <p class="panel-number">LEITURA 01</p>
@@ -196,21 +212,25 @@
     </section>
 
     <section class="atlas-section" id="monitoramento">
-      <p class="kicker">Monitoramento</p>
-      <h2>Dados recentes de 2025 e 2026</h2>
-      <div class="notice" role="note"><strong class="notice-label">Período dos dados</strong><span>O SINAN de 2025 é preliminar. Em 2026, o Sinesp cobre janeiro a agosto. As comparações usam o mesmo período dos anos anteriores.</span></div>
+      <header class="secao-cabeca">
+        <p class="chapeu">Monitoramento</p>
+        <h2>Dados recentes de 2025 e 2026</h2>
+        <p class="section-dek" role="note">O SINAN de 2025 é preliminar. <mark class="destaque">Em 2026, o Sinesp cobre janeiro a agosto.</mark> As comparações usam o mesmo período dos anos anteriores.</p>
+      </header>
       <div class="monitor-controls" id="controles-monitoramento"></div>
       <div class="monitor-summary" id="resumo-monitoramento"></div>
       <div class="table-scroll" id="tabela-monitoramento"></div>
     </section>
 
     <section class="atlas-section" id="dados-metodos">
-      <p class="kicker">Dados e métodos</p>
-      <h2>Fontes, regras e downloads</h2>
+      <header class="secao-cabeca">
+        <p class="chapeu">Dados e métodos</p>
+        <h2>Fontes, regras e downloads</h2>
+      </header>
       <div class="method-grid">
-        <article><h3>SIM</h3><p>Óbitos pela residência da vítima. Agressões não equivalem automaticamente a feminicídio ou homicídio doloso policial.</p></article>
-        <article><h3>SINAN</h3><p>Notificações de saúde pela residência. Uma notificação pode conter mais de um tipo de violência.</p></article>
-        <article><h3>Sinesp VDE</h3><p>Registros policiais pelo local do fato. A classificação e a cobertura municipal variam conforme o evento.</p></article>
+        <article data-fonte="SIM"><h3><span class="fonte-glyph" aria-hidden="true"></span>SIM</h3><p>Óbitos pela residência da vítima. Agressões não equivalem automaticamente a feminicídio ou homicídio doloso policial.</p></article>
+        <article data-fonte="SINAN"><h3><span class="fonte-glyph" aria-hidden="true"></span>SINAN</h3><p>Notificações de saúde pela residência. Uma notificação pode conter mais de um tipo de violência.</p></article>
+        <article data-fonte="Sinesp"><h3><span class="fonte-glyph" aria-hidden="true"></span>Sinesp VDE</h3><p>Registros policiais pelo local do fato. A classificação e a cobertura municipal variam conforme o evento.</p></article>
         <article><h3>IBGE e Censo 2022</h3><p>Em 2025, a população total municipal é oficial. A população por sexo é estimada aplicando a proporção de 2024 à população total de 2025.</p></article>
         <article><h3>RAIS</h3><p>Vínculos formais de trabalho, remuneração e participação feminina. Raça ou cor é usada somente em 2024 e 2025.</p></article>
         <article><h3>Critério municipal</h3><p>Mapas e rankings exigem pelo menos cinco registros. A visualização padrão acumula três anos.</p></article>
@@ -228,12 +248,15 @@
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">
-      <p>Fontes: SINAN, SIM, Sinesp VDE, IBGE, Censo 2022 e RAIS.</p>
-      <p>SIM e SINAN usam residência. O Sinesp usa local do fato.</p>
+    <div class="wrap rodape">
+      <p class="rodape-marca">Dados da violência <span>em Santa Catarina</span></p>
+      <div class="rodape-texto">
+        <p>Fontes: SINAN, SIM, Sinesp VDE, IBGE, Censo 2022 e RAIS.</p>
+        <p>SIM e SINAN usam residência. O Sinesp usa local do fato.</p>
+      </div>
     </div>
   </footer>
 
-  <script type="module" src="app.js?v=20261106c"></script>
+  <script type="module" src="app.js?v=20261202c"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-import { iniciarSecoes } from "./secoes.js?v=20261106c";
+import { iniciarSecoes } from "./secoes.js?v=20261202c";
 
 // Base do atlas: estado na URL, seletor de território, tema e navegação.
 // As seções de conteúdo escutam o evento "atlas:estado" (document) e leem
@@ -80,6 +80,7 @@ function atualizar() {
   const indicador = manifesto.indicadores.find((i) => i.id === estado.i);
   $("territorio-atual").textContent = territorio.nome;
   $("titulo-pagina").textContent = `Violência ${preposicao(territorio)} ${territorio.nome}`;
+  $("titulo-pagina").classList.toggle("titulo-longo", territorio.nome.length > 16);
   document.title = `${territorio.nome} · Dados da Violência em Santa Catarina`;
 
   const tipo = { brasil: "País", uf: "Estado", municipio: "Município de Santa Catarina" }[territorio.tipo];

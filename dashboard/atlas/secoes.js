@@ -254,6 +254,7 @@ export function iniciarSecoes({ manifesto, territorioPorId, definirEstado, obter
 
     const botao = tag("button", "card");
     botao.type = "button";
+    botao.dataset.fonte = ind.fonte.split(" ")[0];
     botao.append(
       tag("p", "card-source", `${ind.fonte} · ${ind.base_territorial}`),
       tag("h3", "card-title", config.titulo),
@@ -540,16 +541,29 @@ export function iniciarSecoes({ manifesto, territorioPorId, definirEstado, obter
     exibidas.sort((a, b) => b.taxa - a.taxa);
     const maximo = Math.max(1, ...exibidas.map((linha) => linha.taxa));
     $("titulo-comparacao").textContent = `${ind.rotulo}: posição entre os estados em ${ano}`;
-    $("barras-comparacao").replaceChildren(...exibidas.map((linha) => {
-      const item = tag("div", `comparison-bar${linha.id_territorio === "SC" ? " comparison-bar-focus" : ""}`);
+    const barras = $("barras-comparacao");
+    if (brasil) barras.style.setProperty("--ref", `${Math.min(brasil.taxa / maximo, 1) * 100}%`);
+    else barras.style.removeProperty("--ref");
+    barras.classList.toggle("sem-ref", !brasil);
+    let posicaoAnterior = 0;
+    const linhasBarras = exibidas.map((linha) => {
+      const posicao = ordenadas.indexOf(linha) + 1;
+      const classes = ["comparison-bar"];
+      if (linha.id_territorio === "SC") classes.push("comparison-bar-focus");
+      if (posicao > posicaoAnterior + 1) classes.push("comparison-bar-salto");
+      posicaoAnterior = posicao;
+      const item = tag("div", classes.join(" "));
       item.append(
+        tag("span", "comparison-bar-rank", `${posicao}º`),
         tag("span", "comparison-bar-name", UFS[linha.id_territorio] ?? linha.territorio),
         tag("span", "comparison-bar-track"),
         tag("strong", "comparison-bar-value", fmtTaxa.format(linha.taxa)),
       );
       item.querySelector(".comparison-bar-track").style.setProperty("--bar", `${linha.taxa / maximo * 100}%`);
       return item;
-    }));
+    });
+    const legendaRef = brasil ? [tag("p", "comparison-ref-legend", `Linha vertical: Brasil, ${fmtTaxa.format(brasil.taxa)} por 100 mil`)] : [];
+    barras.replaceChildren(...legendaRef, ...linhasBarras);
 
     const tabela = tag("table", "data-table comparison-table");
     const thead = document.createElement("thead");
@@ -747,6 +761,7 @@ export function iniciarSecoes({ manifesto, territorioPorId, definirEstado, obter
       const alvo = [...serie].reverse().find((p) => p.taxa != null);
       const recente = [...serie].reverse().find((p) => alvo && p.ano > alvo.ano);
       const painel = tag("article", "women-panel");
+      painel.dataset.fonte = ind.fonte.split(" ")[0];
       painel.append(tag("p", "card-source", `${ind.fonte} · ${ind.base_territorial}`), tag("h3", "", titulo));
       if (alvo) painel.append(
         tag("strong", "women-value", fmtInteiro.format(alvo.valor)),
