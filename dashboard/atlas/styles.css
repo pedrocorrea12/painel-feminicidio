@@ -260,7 +260,7 @@ a { color: var(--accent); }
 .map-notice { margin-bottom: 1rem; padding: .1rem 0 .1rem .8rem; border-left: 3px solid var(--ink); color: var(--muted); font-size: .86rem; }
 .map-layout { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(17rem, .6fr); gap: clamp(1.4rem, 2.6vw, 2.6rem); align-items: start; }
 .map-layout[hidden] { display: none; }
-#municipios .chart-title { margin: 0; padding-block: .7rem .6rem; border-top: 5px solid var(--ink); font-family: var(--titulo); font-size: 1.35rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
+:is(#municipios, #comparar) .chart-title { margin: 0; padding-block: .7rem .6rem; border-top: 5px solid var(--ink); font-family: var(--titulo); font-size: 1.35rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
 .map-shell { position: relative; min-height: 18rem; padding-block: .8rem; border-top: 1px solid var(--line); background: transparent; overflow: hidden; }
 .municipal-map { display: block; width: 100%; height: auto; max-height: 33rem; }
 .map-municipio { stroke: var(--paper); stroke-width: .6; vector-effect: non-scaling-stroke; cursor: pointer; transition: opacity .12s ease, stroke-width .12s ease; }
@@ -301,13 +301,13 @@ a { color: var(--accent); }
 .secao-cabeca .section-dek { max-width: 46em; margin: .9rem 0 0; color: var(--ink); font-size: 1.05rem; }
 
 /* Pílulas em tinta nas seções já migradas */
-#municipios .segmented { gap: .35rem; border: 0; background: transparent; overflow: visible; }
-#municipios .segmented button { padding: .3rem .95rem; border: 1.5px solid var(--ink); border-radius: 999px; font-family: var(--titulo); font-size: .95rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
-#municipios .segmented button:last-child { border-right: 1.5px solid var(--ink); }
-#municipios .segmented button:hover { background: transparent; color: var(--azul); border-color: var(--azul); }
-#municipios .segmented button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-#municipios .select-field > span { font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-#municipios .select-field select { padding-inline: 0; border-bottom: 2px solid var(--ink); background: transparent; font-size: .95rem; }
+:is(#municipios, #comparar) .segmented { gap: .35rem; border: 0; background: transparent; overflow: visible; }
+:is(#municipios, #comparar) .segmented button { padding: .3rem .95rem; border: 1.5px solid var(--ink); border-radius: 999px; font-family: var(--titulo); font-size: .95rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+:is(#municipios, #comparar) .segmented button:last-child { border-right: 1.5px solid var(--ink); }
+:is(#municipios, #comparar) .segmented button:hover { background: transparent; color: var(--azul); border-color: var(--azul); }
+:is(#municipios, #comparar) .segmented button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+:is(#municipios, #comparar) .select-field > span { font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+:is(#municipios, #comparar) .select-field select { padding-inline: 0; border-bottom: 2px solid var(--ink); background: transparent; font-size: .95rem; }
 
 /* Comparação */
 .comparison-controls, .monitor-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem 1.1rem; margin-bottom: 1.2rem; }
@@ -329,6 +329,46 @@ a { color: var(--accent); }
 .comparison-bar-value { text-align: right; }
 .comparison-bar-focus { color: var(--accent); font-weight: 600; }
 .comparison-bar-focus .comparison-bar-track { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Comparar em formato de revista: números de índice, barras finas, SC em azul. */
+#comparar .comparison-summary { border-top: 1px solid var(--ink); border-bottom: 0; margin-bottom: 2.4rem; }
+#comparar .summary-metric { min-height: 0; padding: .8rem 1.2rem .4rem 0; border-right: 0; }
+#comparar .summary-metric + .summary-metric { padding-left: 1.2rem; border-left: 1px solid var(--line); }
+#comparar .summary-label { color: var(--ink); font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+#comparar .summary-value { margin: .35rem 0 .25rem; font-family: var(--titulo); font-size: clamp(2.4rem, 3.6vw, 3.3rem); font-weight: 700; line-height: .9; font-variant-numeric: tabular-nums; }
+#comparar .summary-focus .summary-value { color: var(--azul); }
+#comparar .summary-detail { font-size: .8rem; }
+#comparar .comparison-grid { gap: 3rem; }
+#comparar .comparison-bars { gap: 0; padding-top: .4rem; }
+#comparar .comparison-ref-legend { display: flex; align-items: center; gap: .5rem; margin: 0 0 .6rem; color: var(--muted); font-size: .78rem; }
+#comparar .comparison-ref-legend::before { content: ""; width: 0; height: 1rem; border-left: 1.5px solid var(--ink); }
+#comparar .comparison-bar { grid-template-columns: 2.2rem minmax(7rem, 11rem) 1fr 3.2rem; gap: .8rem; padding-block: .2rem; border-bottom: 1px solid var(--line); font-size: .88rem; }
+#comparar .comparison-bar-salto { margin-top: 1.1rem; border-top: 1px dashed var(--muted); }
+#comparar .comparison-bar-rank { color: var(--muted); font-size: .78rem; font-variant-numeric: tabular-nums; text-align: right; }
+#comparar .comparison-bar-track { position: relative; height: .5rem; background: linear-gradient(to right, var(--muted) var(--bar), transparent var(--bar)); }
+#comparar .comparison-bar-track::after { content: ""; position: absolute; top: -.45rem; bottom: -.45rem; left: var(--ref, -10px); border-left: 1.5px solid var(--ink); }
+#comparar .comparison-bar-value { font-family: var(--titulo); font-size: 1.15rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+#comparar .comparison-bar-focus { color: var(--azul); font-weight: 700; }
+#comparar .comparison-bar-focus .comparison-bar-rank { color: var(--azul); }
+#comparar .comparison-bar-focus .comparison-bar-track { height: .75rem; outline: 0; background: linear-gradient(to right, var(--azul) var(--bar), transparent var(--bar)); }
+#comparar .comparison-table-panel { padding-left: 0; border-left: 0; }
+@media (max-width: 760px) {
+  #comparar .comparison-summary { grid-template-columns: 1fr 1fr; }
+  #comparar .summary-metric, #comparar .summary-metric + .summary-metric { padding: .8rem .8rem .6rem 0; border-left: 0; border-bottom: 1px solid var(--line); }
+  #comparar .summary-metric:nth-child(even) { padding-left: .8rem; border-left: 1px solid var(--line); }
+  #comparar .comparison-bar { grid-template-columns: 2rem 1fr auto; grid-template-areas: "rank nome valor" ". barra barra"; gap: .15rem .6rem; padding-block: .35rem .5rem; }
+  #comparar .comparison-bar-rank { grid-area: rank; }
+  #comparar .comparison-bar-name { grid-area: nome; }
+  #comparar .comparison-bar-value { grid-area: valor; }
+  #comparar .comparison-bar-track { grid-area: barra; }
+  #comparar .comparison-table-panel { padding-top: 0; border-top: 0; }
+}
+#comparar .comparison-table { font-size: .88rem; }
+#comparar .comparison-table th, #comparar .comparison-table td { padding-inline: 0 .6rem; }
+#comparar .comparison-table thead th { color: var(--ink); font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; border-bottom-color: var(--ink); }
+#comparar .comparison-table thead th:first-child { text-align: left; }
+#comparar .comparison-table td:last-child, #comparar .comparison-table th:last-child { padding-right: 0; }
+#comparar .comparison-table-panel h3 { margin: 0 0 .4rem; padding-top: .7rem; border-top: 5px solid var(--ink); font-family: var(--titulo); font-size: 1.35rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; }
 
 /* Desigualdades */
 .inequality-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); column-gap: clamp(1.4rem, 2.4vw, 2.4rem); row-gap: .9rem; background: transparent; }
