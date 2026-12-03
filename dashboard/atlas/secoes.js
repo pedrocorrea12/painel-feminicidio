@@ -760,6 +760,7 @@ export function iniciarSecoes({ manifesto, territorioPorId, definirEstado, obter
       const alvo = [...serie].reverse().find((p) => p.taxa != null);
       const recente = [...serie].reverse().find((p) => alvo && p.ano > alvo.ano);
       const painel = tag("article", "women-panel");
+      painel.dataset.fonte = ind.fonte.split(" ")[0];
       painel.append(tag("p", "card-source", `${ind.fonte} · ${ind.base_territorial}`), tag("h3", "", titulo));
       if (alvo) painel.append(
         tag("strong", "women-value", fmtInteiro.format(alvo.valor)),

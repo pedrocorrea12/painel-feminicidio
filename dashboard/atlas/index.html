@@ -6,7 +6,7 @@
   <meta name="description" content="Dados da violência em Santa Catarina: fontes públicas integradas de saúde, segurança pública e contexto social, por município.">
   <meta name="color-scheme" content="light dark">
   <title>Dados da Violência em Santa Catarina</title>
-  <link rel="stylesheet" href="styles.css?v=20261202g">
+  <link rel="stylesheet" href="styles.css?v=20261202j">
   <script>
     try {
       var tema = localStorage.getItem("atlas-tema");
@@ -188,11 +188,13 @@
     </section>
 
     <section class="atlas-section women-section" id="mulheres">
-      <p class="kicker">Violência contra a mulher</p>
-      <h2>Notificações, mortes e registros policiais</h2>
-      <p class="section-dek">Cada fonte mede um fenômeno distinto. Os valores não são somados.</p>
+      <header class="secao-cabeca">
+        <p class="chapeu">Violência contra a mulher</p>
+        <h2>Notificações, mortes e registros policiais</h2>
+        <p class="section-dek">Cada fonte mede um fenômeno distinto. <mark class="destaque">Os valores não são somados.</mark></p>
+      </header>
       <div class="women-grid" id="resumo-mulheres" aria-live="polite"></div>
-      <p class="small">Nas taxas de 2025, a população por sexo é estimada aplicando a proporção de 2024 à população total oficial de 2025. Os dados do SINAN de 2025 são preliminares.</p>
+      <p class="small nota-mulheres">Nas taxas de 2025, a população por sexo é estimada aplicando a proporção de 2024 à população total oficial de 2025. Os dados do SINAN de 2025 são preliminares.</p>
       <div class="women-analysis-grid">
         <article class="women-analysis-card">
           <p class="panel-number">LEITURA 01</p>
@@ -248,6 +250,6 @@
     </div>
   </footer>
 
-  <script type="module" src="app.js?v=20261202a"></script>
+  <script type="module" src="app.js?v=20261202b"></script>
 </body>
 </html>

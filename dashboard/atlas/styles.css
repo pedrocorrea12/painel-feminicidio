@@ -500,8 +500,56 @@ a { color: var(--accent); }
   .women-analysis-grid { grid-template-columns: 1fr; }
 }
 
-/* Capítulo Mulheres mantém o vinho como cor própria */
-#mulheres { --accent: var(--women); }
+/* Mulheres em formato de revista: mesma tinta e o mesmo azul do resto do atlas. */
+.secao-cabeca mark.destaque { padding: 0 .15em; background: linear-gradient(transparent 12%, var(--azul-marca) 12%, var(--azul-marca) 92%, transparent 92%); color: inherit; font-weight: 600; }
+#mulheres .secao-cabeca { margin-bottom: .4rem; }
+#mulheres .women-grid { border-top: 0; border-bottom: 0; }
+#mulheres .women-panel { display: flex; flex-direction: column; padding: .9rem 1.2rem 1rem 0; border-right: 0; }
+#mulheres .women-panel + .women-panel { padding-left: 1.2rem; border-left: 1px solid var(--line); }
+#mulheres .women-panel .card-source { display: flex; align-items: center; gap: .45rem; margin: 0; color: var(--ink); font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+#mulheres .women-panel[data-fonte] .card-source::before { content: ""; flex: none; width: .8rem; height: .8rem; border: 2px solid var(--azul); border-radius: 50%; }
+#mulheres .women-panel[data-fonte="SIM"] .card-source::before { background: var(--azul); }
+#mulheres .women-panel[data-fonte="Sinesp"] .card-source::before { background: linear-gradient(90deg, var(--azul) 50%, transparent 50%); }
+#mulheres .women-panel h3 { min-height: 2.1em; margin: .55rem 0 .5rem; font-family: var(--titulo); font-size: 1.3rem; font-weight: 700; line-height: 1.02; letter-spacing: .02em; text-transform: uppercase; }
+#mulheres .women-value { font-family: var(--titulo); font-size: clamp(3rem, 4.4vw, 4.1rem); font-weight: 700; line-height: .9; font-variant-numeric: tabular-nums; }
+#mulheres .women-rate { margin: .5rem 0 0; font-size: .9rem; }
+#mulheres .women-recent { margin: .7rem 0 0; padding-top: .5rem; border-top: 1px solid var(--line); color: var(--azul); font-size: .82rem; }
+#mulheres .women-panel .small { margin-top: .7rem; color: var(--muted); }
+#mulheres .nota-mulheres { margin: 1rem 0 0; padding-top: .7rem; border-top: 1px solid var(--line); }
+#mulheres .women-analysis-grid { gap: 3rem; margin-top: 2.6rem; }
+#mulheres .women-analysis-card { padding-top: .7rem; border-top: 5px solid var(--ink); }
+#mulheres .panel-number { font-family: var(--titulo); font-size: 1rem; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
+#mulheres .women-analysis-card h3 { margin: 0 0 .5rem; font-family: var(--titulo); font-size: 1.6rem; font-weight: 700; line-height: 1; letter-spacing: .02em; text-transform: uppercase; }
+#mulheres .analysis-dek { color: var(--ink); font-size: .88rem; }
+#mulheres .women-analysis-summary { margin-top: 1rem; border-top: 1px solid var(--ink); border-bottom: 0; }
+#mulheres .summary-metric, #mulheres-tentativas > .summary-metric { min-height: 0; margin: 0; padding: .75rem .9rem .6rem 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; }
+#mulheres-tentativas > .summary-metric { margin-top: 1rem; border-top: 1px solid var(--ink); }
+#mulheres .women-analysis-summary .summary-metric + .summary-metric { padding-left: .9rem; border-left: 1px solid var(--line); }
+#mulheres .summary-label { color: var(--ink); font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+#mulheres .summary-value { margin: .4rem 0 .25rem; font-family: var(--titulo); font-size: clamp(2.1rem, 3vw, 2.8rem); font-weight: 700; line-height: .9; font-variant-numeric: tabular-nums; }
+#mulheres .summary-focus .summary-value { color: var(--azul); }
+#mulheres .summary-detail { font-size: .78rem; }
+#mulheres .classification-list { gap: 0; margin-top: 1.2rem; }
+#mulheres .classification-row { grid-template-columns: 3rem minmax(7rem, 1fr) 3.6rem 4.6rem; gap: .8rem; padding-block: .3rem; border-bottom: 1px solid var(--line); font-size: .85rem; }
+#mulheres .classification-row strong { font-family: var(--titulo); font-size: 1rem; font-weight: 600; }
+#mulheres .classification-track { height: .5rem; background: transparent; }
+#mulheres .classification-track i { background: var(--azul); }
+#mulheres .classification-value { color: var(--azul); font-family: var(--titulo); font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+#mulheres .classification-row small { font-size: .76rem; }
+#mulheres .analysis-note { margin-top: .9rem; padding-top: 0; border-top: 0; color: var(--ink); font-size: .85rem; }
+#mulheres .women-attempt-table { font-size: .88rem; }
+#mulheres .women-attempt-table th, #mulheres .women-attempt-table td { padding-inline: 0 .6rem; }
+#mulheres .women-attempt-table thead th { color: var(--ink); font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; border-bottom-color: var(--ink); }
+#mulheres .women-attempt-table thead th:first-child { text-align: left; }
+#mulheres .women-attempt-table td:last-child, #mulheres .women-attempt-table th:last-child { padding-right: 0; }
+@media (max-width: 760px) {
+  #mulheres .women-panel, #mulheres .women-panel + .women-panel { padding: .9rem 0 1rem; border-left: 0; border-bottom: 1px solid var(--line); }
+  #mulheres .women-panel h3 { min-height: 0; }
+  #mulheres .classification-row { grid-template-columns: 2.6rem 1fr 3.4rem; gap: .6rem; }
+  #mulheres .nota-mulheres { padding-top: 0; border-top: 0; }
+  #mulheres .women-attempt-table th, #mulheres .women-attempt-table td { white-space: normal; }
+  #mulheres .women-attempt-table thead th { letter-spacing: .06em; vertical-align: bottom; }
+}
 
 /* Celular */
 @media (max-width: 760px) {
