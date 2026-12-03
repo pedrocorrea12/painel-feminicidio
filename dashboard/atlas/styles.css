@@ -395,6 +395,43 @@ a { color: var(--accent); }
 .evidence-panel:not(.evidence-panel-wide) .evidence-metrics .summary-metric:nth-last-child(1):nth-child(odd) { grid-column: 1 / -1; }
 .analysis-note { margin: .7rem 0 0; padding: .45rem 0 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; line-height: 1.42; }
 
+/* Desigualdades em formato de revista: blocos numerados, números de índice, barras SC x Brasil. */
+#desigualdades .inequality-grid { column-gap: 3rem; row-gap: 2.6rem; }
+#desigualdades .evidence-panel { padding-top: .7rem; border-top: 5px solid var(--ink); }
+#desigualdades .evidence-panel-wide { padding-right: 0; border-right: 0; }
+#desigualdades .panel-number { font-family: var(--titulo); font-size: 1rem; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
+#desigualdades .evidence-panel h3 { margin: 0 0 1rem; font-family: var(--titulo); font-size: 1.6rem; font-weight: 700; line-height: 1; letter-spacing: .02em; text-transform: uppercase; }
+#desigualdades .select-field > span { font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+#desigualdades .select-field select { padding-inline: 0; border-bottom: 2px solid var(--ink); background: transparent; font-size: .95rem; }
+#desigualdades .age-insights, #desigualdades .evidence-metrics { margin: 1.2rem 0 .4rem; border-top: 1px solid var(--ink); border-bottom: 0; }
+#desigualdades .summary-metric { min-height: 0; padding: .75rem .9rem .6rem 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; }
+#desigualdades .age-insights .summary-metric + .summary-metric { padding-left: .9rem; border-left: 1px solid var(--line); }
+#desigualdades .evidence-metrics .summary-metric:nth-child(even) { padding-left: .9rem; border-left: 1px solid var(--line); }
+#desigualdades .summary-label { color: var(--ink); font-size: .68rem; font-weight: 600; letter-spacing: .12em; line-height: 1.35; text-transform: uppercase; }
+#desigualdades .summary-value { margin: .4rem 0 .25rem; font-family: var(--titulo); font-size: clamp(2.1rem, 3vw, 2.8rem); font-weight: 700; line-height: .9; font-variant-numeric: tabular-nums; }
+#desigualdades .age-insights .summary-value { font-size: clamp(1.8rem, 2.4vw, 2.3rem); }
+#desigualdades .summary-focus .summary-value { color: var(--azul); }
+#desigualdades .summary-detail { font-size: .78rem; }
+#desigualdades .age-bars { margin-top: 1.6rem; }
+#desigualdades .age-legend { justify-content: flex-start; gap: 1.4rem; margin-bottom: .6rem; color: var(--ink); font-size: .78rem; }
+#desigualdades .age-key::before { width: 1.4rem; height: .55rem; margin-right: .45rem; background: var(--azul); vertical-align: .05em; }
+#desigualdades .age-key-br::before { height: .3rem; background: var(--muted); vertical-align: .15em; }
+#desigualdades .age-row { grid-template-columns: 6.6rem 1fr; padding: .4rem 0; border-top: 1px solid var(--line); }
+#desigualdades .age-label { font-size: .82rem; font-weight: 600; }
+#desigualdades .age-row-values { gap: .2rem; }
+#desigualdades .age-bar { display: flex; align-items: center; gap: .45rem; width: auto; min-width: 0; padding: 0; background: none; color: var(--azul); font-family: var(--titulo); font-size: .95rem; font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums; text-align: left; }
+#desigualdades .age-bar::before { content: ""; flex: 0 0 calc(var(--bar) * .88); height: .55rem; background: var(--azul); }
+#desigualdades .age-bar-br { color: var(--muted); font-weight: 600; font-size: .85rem; }
+#desigualdades .age-bar-br::before { height: .3rem; background: var(--muted); }
+#desigualdades .analysis-note { margin-top: .9rem; padding-top: 0; border-top: 0; color: var(--ink); font-size: .85rem; }
+#desigualdades .age-insights .summary-label { min-height: 2.7em; }
+@media (max-width: 760px) {
+  #desigualdades .evidence-panel-wide { padding-right: 0; }
+  #desigualdades .evidence-metrics .summary-label { min-height: 2.7em; }
+  #desigualdades .age-insights .summary-metric + .summary-metric { padding-left: 0; border-left: 0; }
+  #desigualdades .age-insights .summary-metric:nth-child(even) { padding-left: .9rem; border-left: 1px solid var(--line); }
+}
+
 /* Mulheres e monitoramento */
 .women-section { position: relative; }
 .women-section::before { content: none; }
