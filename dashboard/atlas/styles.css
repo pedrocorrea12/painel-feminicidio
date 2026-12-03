@@ -1,6 +1,4 @@
-@import url("fonts/fonts.css");
-/* T30, fase de validação: Barlow Condensed pelo Google Fonts. Antes do PR, hospedar o woff2 (OFL) em fonts/. */
-@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap");
+@import url("fonts/fonts.css?v=20261202q");
 
 :root {
   color-scheme: light;
