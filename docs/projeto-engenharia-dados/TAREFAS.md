@@ -657,8 +657,14 @@ integração (ignorado pelo Git; não apagar nem versionar).
 - **Ressalva de autoria:** o commit `9b2bb51` traz a linha `Co-Authored-By`, contra a regra 5; o
   histórico não foi reescrito e o PR pode ser integrado por squash, como na T29.
 - **Pedidos:** nenhum.
-- **Pendente:** revisão independente, PR para `develope` e merge pelo dono, pois o PR altera o site
-  publicado.
+- **Revisão independente (1ª rodada):** aprovada com ressalvas: escopo, apresentação, contraste,
+  fontes (SHA-256 idêntico ao `jpt/barlow`) e Entrega conferidos; pytest (130) e Ruff verdes. Três
+  achados baixos, corrigidos pelo autor: a linha do Brasil em Comparar some quando não há taxa BR
+  (classe `sem-ref`); as barras invertidas entre as fontes no cabeçalho ficam fora da leitura de tela
+  (`aria-hidden`); a barra de idade encolhe para o número caber (em 390px, um valor transbordava
+  em dois indicadores do SINAN; depois da correção, nenhum).
+- **Pendente:** segunda rodada curta sobre as correções, PR para `develope` e merge pelo dono, pois o
+  PR altera o site publicado.
 
 ## T07 Demo profissional
 
