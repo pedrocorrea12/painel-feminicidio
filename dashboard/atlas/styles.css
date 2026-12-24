@@ -1,4 +1,4 @@
-@import url("fonts/fonts.css?v=20261224f");
+@import url("fonts/fonts.css?v=20261224g");
 
 :root {
   color-scheme: light;
@@ -242,8 +242,8 @@ a { color: var(--accent); }
 #evolucao .chart-notes li + li { margin-top: .55rem; }
 #evolucao .table-details summary { display: inline-flex; align-items: center; gap: .5rem; margin-top: .4rem; list-style: none; font-family: var(--titulo); font-size: .95rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
 #evolucao .table-details summary::-webkit-details-marker { display: none; }
-#evolucao .table-details summary::after { content: "+" / ""; display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border: 1.5px solid currentColor; border-radius: 50%; font-size: .9rem; line-height: 1; }
-#evolucao .table-details[open] summary::after { content: "−" / ""; }
+#evolucao .table-details summary::after { content: "+"; content: "+" / ""; display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border: 1.5px solid currentColor; border-radius: 50%; font-size: .9rem; line-height: 1; }
+#evolucao .table-details[open] summary::after { content: "−"; content: "−" / ""; }
 #evolucao .table-details summary:hover { color: var(--azul); }
 
 /* Gráfico */
