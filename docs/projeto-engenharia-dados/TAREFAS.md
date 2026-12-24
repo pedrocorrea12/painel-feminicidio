@@ -687,6 +687,27 @@ integração (ignorado pelo Git; não apagar nem versionar).
   baixas. Uma delas foi corrigida sem nova rodada: um `content` de reserva para navegadores sem
   suporte a texto alternativo em `content`. A outra fica registrada: no claro, os rótulos de SC e
   do Brasil têm a mesma cor e se distinguem pelo nome.
+- **Escolhas do dono na prancha de comparação (24/12/2026):**
+  - chapéus sem o traço azul;
+  - textos de apoio (ano, variação, detalhes, legendas, rodapé) na fonte dos títulos, em preto;
+  - todas as notas fora das seções: as duas instrucionais saíram, e as ressalvas foram para
+    Dados e métodos, nos blocos de cada fonte e numa lista "Ressalvas por indicador" gerada do
+    manifesto e agrupada por fonte;
+  - no gráfico de linhas, texto na fonte dos títulos, eixo sem decimais, sem pontos (só o ponto
+    vazado dos anos com menos de 5 casos) e nome em caixa alta com o último valor no fim da linha;
+  - uma chave curta abaixo do gráfico explica o tracejado, o ponto vazado, o valor absoluto e a
+    falta de detalhe municipal, só quando aparecem.
+  A margem do gráfico se ajusta aos rótulos, e no celular os rótulos longos quebram por palavra.
+  Conferido no desktop, em 1024 e em 390 px, nos dois temas.
+- **Revisão independente das escolhas:**
+  - A 1ª rodada reprovou por um achado médio: a explicação do valor absoluto tinha sumido. Ele foi
+    corrigido junto com seis baixos: o critério do último ano consolidado e a população oficial das
+    UFs em 2025, levados a Dados e métodos; a especificidade da data do cabeçalho; nomes longos
+    cortados no celular; a margem esquerda do eixo; e CSS morto.
+  - A 2ª rodada aprovou com ressalvas baixas. Duas foram corrigidas sem nova rodada: as casas
+    decimais do eixo agora seguem o passo (0,025 não vira 0,03), e um comentário ficou atualizado.
+  - Fica registrada uma ressalva estética: no celular, um rótulo pode quebrar um pouco antes do
+    necessário.
 - **Pendente:** merge do PR #11 pelo dono, pois o PR altera o site publicado.
 
 ## T07 Demo profissional
