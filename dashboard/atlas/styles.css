@@ -1,4 +1,4 @@
-@import url("fonts/fonts.css?v=20261224e");
+@import url("fonts/fonts.css?v=20261224f");
 
 :root {
   color-scheme: light;
@@ -129,7 +129,6 @@ a { color: var(--accent); }
 /* Conteúdo */
 .atlas-section { min-height: calc(100vh - 132px); padding-block: 1.65rem 2.25rem; }
 .atlas-section[hidden] { display: none; }
-.kicker { margin: 0 0 .35rem; color: var(--muted); font-size: .85rem; font-weight: 500; }
 .atlas-section h1, .atlas-section h2 { margin: 0 0 .55rem; font-family: var(--display); font-weight: 600; line-height: 1.08; }
 .atlas-section h1 { font-size: clamp(2rem, 3vw, 2.5rem); letter-spacing: -.01em; }
 .atlas-section h2 { font-size: clamp(1.4rem, 2vw, 1.75rem); }
@@ -227,7 +226,10 @@ a { color: var(--accent); }
 /* Evolução (T30): mesmo vocabulário das outras seções; território escolhido no azul. */
 #evolucao { --serie-a: var(--azul); --serie-b: var(--muted); --serie-c: #858f9b; margin-top: 2.6rem; padding: 1rem 0 0; border-top: 5px solid var(--regua); }
 /* O território escolhido manda: azul e mais grosso. SC e Brasil são referências em dois cinzas. */
-:root[data-tema="escuro"] #evolucao { --serie-c: var(--barra-neutra); }
+:root[data-tema="escuro"] #evolucao { --serie-b: #848f9c; --serie-c: var(--barra-neutra); }
+/* O cinza do Brasil serve ao traço; o texto (rótulo e dica) usa o cinza de texto, para ter 4,5:1. */
+#evolucao .chart text.rotulo.s-c { fill: var(--muted); }
+#evolucao .tip-linha.s-c { color: var(--muted); }
 #evolucao .chart .serie.s-a { stroke-width: 2.75; }
 #evolucao .chart .serie:is(.s-b, .s-c) { stroke-width: 1.75; }
 #evolucao h2 { margin: 0 0 1.2rem; font-family: var(--titulo); font-size: clamp(1.9rem, 3vw, 2.6rem); font-weight: 700; line-height: .95; text-transform: uppercase; }
@@ -240,8 +242,8 @@ a { color: var(--accent); }
 #evolucao .chart-notes li + li { margin-top: .55rem; }
 #evolucao .table-details summary { display: inline-flex; align-items: center; gap: .5rem; margin-top: .4rem; list-style: none; font-family: var(--titulo); font-size: .95rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
 #evolucao .table-details summary::-webkit-details-marker { display: none; }
-#evolucao .table-details summary::after { content: "+"; display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border: 1.5px solid currentColor; border-radius: 50%; font-size: .9rem; line-height: 1; }
-#evolucao .table-details[open] summary::after { content: "−"; }
+#evolucao .table-details summary::after { content: "+" / ""; display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border: 1.5px solid currentColor; border-radius: 50%; font-size: .9rem; line-height: 1; }
+#evolucao .table-details[open] summary::after { content: "−" / ""; }
 #evolucao .table-details summary:hover { color: var(--azul); }
 
 /* Gráfico */
@@ -659,7 +661,6 @@ a { color: var(--accent); }
   .reset-label-short { display: inline; }
   .main-nav { width: 100%; gap: .2rem; }
   .atlas-section { min-height: 0; padding-block: 1.35rem 1.7rem; }
-  .panorama-series { padding: .85rem; }
   .abertura { grid-template-columns: 1fr; gap: 1.4rem; padding-bottom: 1.4rem; }
   .como-ler { padding: 1rem 0 0; border-left: 0; border-top: 1px solid var(--ink); }
   #panorama-sc h1 { font-size: 3.3rem; }
