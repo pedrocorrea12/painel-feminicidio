@@ -708,6 +708,18 @@ integração (ignorado pelo Git; não apagar nem versionar).
     decimais do eixo agora seguem o passo (0,025 não vira 0,03), e um comentário ficou atualizado.
   - Fica registrada uma ressalva estética: no celular, um rótulo pode quebrar um pouco antes do
     necessário.
+- **Cor de destaque (escolha do dono em 24/12/2026):** o azul deu lugar ao roxo, a cor das
+  campanhas contra a violência à mulher. A escolha foi feita numa prancha com cinco cores sobre o
+  site real. Onde as entradas anteriores falam em "azul", vale agora o roxo: claro #6b21a8, escuro
+  #c8a2f2. Mudaram junto o fundo do realce e a escala do mapa, nos dois temas. As variáveis agora
+  se chamam `--destaque` e `--destaque-marca`.
+- **Revisão independente da cor:** aprovada com ressalvas baixas.
+  - A renomeação está completa e não há `var()` indefinido.
+  - Tudo passa no AA. O destaque tem 8,3:1 no claro e 8,5:1 no escuro.
+  - A escala do mapa ficou monotônica e equivalente à antiga.
+  - Uma ressalva foi resolvida neste registro: a Entrega ainda falava em azul.
+  - Fica pendente um problema que já existia: o contorno do município selecionado quase some
+    sobre a classe mais forte do mapa (1,3:1 no claro e 1,1:1 no escuro).
 - **Pendente:** merge do PR #11 pelo dono, pois o PR altera o site publicado.
 
 ## T07 Demo profissional
