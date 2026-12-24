@@ -1,4 +1,4 @@
-@import url("fonts/fonts.css?v=20261224g");
+@import url("fonts/fonts.css?v=20261224h");
 
 :root {
   color-scheme: light;
@@ -144,7 +144,6 @@ a { color: var(--accent); }
 .state-readout dl { display: grid; grid-template-columns: max-content 1fr; gap: .3rem 1.2rem; margin: 0 0 1rem; font-size: .9rem; }
 .state-readout dt { color: var(--muted); }
 .state-readout dd { margin: 0; font-weight: 600; word-break: break-word; }
-.small { color: var(--muted); font-size: .82rem; }
 
 .site-footer { padding-block: 2rem; border-top: 1px solid var(--rule); color: var(--muted); font-size: .82rem; }
 .site-footer p { margin: 0 0 .4rem; }
@@ -173,7 +172,6 @@ a { color: var(--accent); }
 /* Abertura do Panorama (T30): título de revista e coluna "Como ler" */
 .abertura { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 2.5rem; padding-block: .6rem 1.9rem; }
 .chapeu { display: flex; align-items: center; gap: .65rem; margin: 0 0 .9rem; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
-.chapeu::before { content: ""; width: 1.75rem; height: 3px; background: var(--azul); }
 #panorama-sc h1 { margin: 0; font-family: var(--titulo); font-size: clamp(3.2rem, 7.6vw, 7rem); font-weight: 700; line-height: .88; letter-spacing: -.005em; text-transform: uppercase; text-wrap: balance; }
 #panorama-sc h1.titulo-longo { font-size: clamp(2.6rem, 4.4vw, 4rem); line-height: .92; }
 #panorama-sc .dek { max-width: 34em; margin: 1.2rem 0 0; font-size: 1.15rem; }
@@ -237,9 +235,6 @@ a { color: var(--accent); }
 #evolucao .history-layout { gap: 2.5rem; }
 #evolucao .history-side { padding-left: 0; border-left: 0; }
 #evolucao .history-side .filter-row { gap: 1rem; }
-#evolucao .chart-notes { margin-top: 1.2rem; padding: 0; list-style: none; font-size: .8rem; line-height: 1.45; }
-#evolucao .chart-notes li { margin: 0; }
-#evolucao .chart-notes li + li { margin-top: .55rem; }
 #evolucao .table-details summary { display: inline-flex; align-items: center; gap: .5rem; margin-top: .4rem; list-style: none; font-family: var(--titulo); font-size: .95rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
 #evolucao .table-details summary::-webkit-details-marker { display: none; }
 #evolucao .table-details summary::after { content: "+"; content: "+" / ""; display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border: 1.5px solid currentColor; border-radius: 50%; font-size: .9rem; line-height: 1; }
@@ -252,8 +247,8 @@ a { color: var(--accent); }
 .chart-box { position: relative; }
 .chart { display: block; width: 100%; height: auto; overflow: visible; }
 .chart .grid { stroke: var(--line); stroke-width: 1; }
-.chart .tick { fill: var(--muted); font-size: 11px; font-family: var(--sans); }
-.chart .rotulo { font-size: 12px; font-weight: 600; font-family: var(--sans); }
+.chart .tick { fill: var(--ink); font-size: 15px; font-family: var(--titulo); font-weight: 500; }
+.chart .rotulo { font-size: 16px; font-weight: 700; font-family: var(--titulo); letter-spacing: .02em; }
 .chart .serie { stroke-width: 2.25; stroke-linecap: round; }
 .chart .tracejado { stroke-dasharray: 6 5; }
 .chart .ponto { stroke-width: 2; }
@@ -270,8 +265,8 @@ a { color: var(--accent); }
 .tip-linha.s-b { color: var(--serie-b); }
 .tip-linha.s-c { color: var(--serie-c); }
 .chart-empty { padding: 1.2rem; border: 1px dashed var(--line-dark); border-radius: 0; color: var(--muted); }
-.chart-notes { margin: .8rem 0 0; padding-left: 1rem; color: var(--muted); font-size: .75rem; line-height: 1.42; }
-.chart-notes li { margin-bottom: .3rem; }
+.chart-key { display: flex; flex-wrap: wrap; gap: .3rem 1.6rem; margin: .5rem 0 0; padding: 0; list-style: none; font-family: var(--titulo); font-size: .95rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
+.chart-key:empty { display: none; }
 .table-details summary { cursor: pointer; font-weight: 600; padding: .4rem 0; }
 .table-scroll { overflow-x: auto; }
 .data-table { border-collapse: collapse; font-size: .82rem; min-width: 100%; }
@@ -470,7 +465,6 @@ a { color: var(--accent); }
 .women-value { display: block; font-family: var(--display); font-size: 2.6rem; font-weight: 600; line-height: 1; }
 .women-rate, .women-recent { margin: .4rem 0; }
 .women-recent { padding-top: .5rem; border-top: 1px solid var(--line); color: var(--women); font-weight: 600; font-size: .8rem; }
-.women-panel .small { font-size: .72rem; line-height: 1.38; }
 .women-analysis-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(24rem, .85fr); gap: clamp(1.5rem, 2.6vw, 2.7rem); margin-top: 1.35rem; }
 .women-analysis-card { min-width: 0; padding: .9rem 0 0; border-top: 1px solid var(--rule); background: transparent; }
 .women-analysis-card h3 { margin: .12rem 0 .3rem; font-family: var(--display); font-size: 1.18rem; line-height: 1.2; }
@@ -505,7 +499,6 @@ a { color: var(--accent); }
 #monitoramento .monitor-table thead th:last-child { font-family: inherit; font-size: .68rem; font-weight: 600; }
 #monitoramento .monitor-table tbody tr:last-child { color: var(--azul); }
 #monitoramento .monitor-table tbody tr:last-child td { font-weight: 600; }
-#monitoramento .table-scroll > .small { margin-top: .9rem; color: var(--ink); font-size: .85rem; }
 @media (max-width: 760px) {
   #monitoramento .monitor-summary { grid-template-columns: 1fr 1fr; }
   #monitoramento .summary-metric, #monitoramento .summary-metric + .summary-metric { padding: .8rem .8rem .6rem 0; border-left: 0; border-bottom: 1px solid var(--line); }
@@ -534,8 +527,8 @@ a { color: var(--accent); }
 #dados-metodos .method-grid article { padding: .8rem 0 1.4rem; border-top: 1px solid var(--ink); border-right: 0; border-bottom: 0; }
 #dados-metodos .method-grid h3 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .5rem; color: var(--ink); font-family: var(--titulo); font-size: 1.3rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
 #dados-metodos .method-grid p { color: var(--ink); font-size: .9rem; line-height: 1.5; }
-#dados-metodos .downloads-block { margin-top: 2.4rem; padding-top: .7rem; border-top: 5px solid var(--regua); }
-#dados-metodos .downloads-block h3, #dados-metodos .state-readout summary { margin: 0 0 .6rem; font-family: var(--titulo); font-size: 1.6rem; font-weight: 700; line-height: 1; letter-spacing: .02em; text-transform: uppercase; }
+#dados-metodos :is(.downloads-block, .ressalvas-block) { margin-top: 2.4rem; padding-top: .7rem; border-top: 5px solid var(--regua); }
+#dados-metodos :is(.downloads-block, .ressalvas-block) h3, #dados-metodos .state-readout summary { margin: 0 0 .6rem; font-family: var(--titulo); font-size: 1.6rem; font-weight: 700; line-height: 1; letter-spacing: .02em; text-transform: uppercase; }
 #dados-metodos .download-list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink); }
 #dados-metodos .download-list li { border-bottom: 1px solid var(--line); }
 #dados-metodos .download-list a { display: flex; align-items: center; gap: .75rem; padding: .7rem 0; color: var(--ink); font-size: .95rem; text-decoration: none; }
@@ -610,7 +603,6 @@ a { color: var(--accent); }
 #mulheres .women-value { font-family: var(--titulo); font-size: clamp(3rem, 4.4vw, 4.1rem); font-weight: 700; line-height: .9; font-variant-numeric: tabular-nums; }
 #mulheres .women-rate { margin: .5rem 0 0; font-size: .9rem; }
 #mulheres .women-recent { margin: .7rem 0 0; padding-top: .5rem; border-top: 1px solid var(--line); color: var(--azul); font-size: .82rem; }
-#mulheres .women-panel .small { margin-top: .7rem; color: var(--muted); }
 #mulheres .nota-mulheres { margin: 1rem 0 0; padding-top: .7rem; border-top: 1px solid var(--line); }
 #mulheres .women-analysis-grid { gap: 3rem; margin-top: 2.6rem; }
 #mulheres .women-analysis-card { padding-top: .7rem; border-top: 5px solid var(--regua); }
@@ -678,6 +670,20 @@ a { color: var(--accent); }
   .classification-row small { display: none; }
 }
 
+
+/* Dados e métodos: ressalvas por indicador, agrupadas por fonte. */
+#dados-metodos #lista-ressalvas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.4rem; }
+#dados-metodos .ressalvas-fonte { padding-top: .8rem; border-top: 1px solid var(--ink); }
+#dados-metodos .ressalvas-fonte h4 { display: flex; align-items: center; gap: .5rem; margin: 0 0 .7rem; font-family: var(--titulo); font-size: 1.3rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+#dados-metodos .ressalvas-fonte dl { margin: 0; }
+#dados-metodos .ressalvas-fonte dt { font-family: var(--titulo); font-size: 1rem; font-weight: 600; letter-spacing: .02em; }
+#dados-metodos .ressalvas-fonte dd { margin: .15rem 0 .9rem; font-size: .9rem; line-height: 1.5; }
+@media (max-width: 760px) { #dados-metodos #lista-ressalvas { grid-template-columns: 1fr; } }
+
+/* Textos de apoio na fonte dos títulos, em preto (escolha do dono em 24/12/2026). Os ids empatam
+   a especificidade com as regras de cada seção, e esta vem depois. */
+:is(#panorama-sc, #municipios, #comparar, #desigualdades, #mulheres, #monitoramento, .site-header, .site-footer) :is(.edicao, .card-year, .card-var, .card-flag, .card-empty, .chart-empty, .como-ler dd, .summary-detail, .analysis-note, .analysis-dek, .age-legend, .comparison-ref-legend, .ranking-count, .classification-row small, .map-notice, .rodape-texto) { color: var(--ink); font-family: var(--titulo); font-size: .98rem; font-weight: 500; letter-spacing: .01em; line-height: 1.3; }
+:is(#panorama-sc, .site-header) .edicao { font-size: .9rem; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

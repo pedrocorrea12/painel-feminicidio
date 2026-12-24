@@ -2,7 +2,7 @@
 // Reagem ao evento "atlas:estado" disparado por app.js.
 
 import { criarDados } from "./dados.js?v=20261106c";
-import { fmtInteiro, fmtTaxa, graficoLinhas, mapaMunicipal, miniatura } from "./graficos.js?v=20261106c";
+import { fmtInteiro, fmtTaxa, graficoLinhas, mapaMunicipal, miniatura } from "./graficos.js?v=20261224a";
 
 const CARTOES = [
   { id: "sinesp_homicidio_doloso", titulo: "Homicídio doloso" },
@@ -49,16 +49,6 @@ function tag(nome, classe, texto) {
   if (classe) e.className = classe;
   if (texto !== undefined) e.textContent = texto;
   return e;
-}
-
-function notaDenominador2025(tipo) {
-  if (tipo === "estimado_proporcao_2024") {
-    return "A população de 2025 por sexo foi estimada aplicando a proporção de 2024 à população total oficial de 2025.";
-  }
-  if (tipo === "publicado") {
-    return "A taxa de 2025 usa a população total oficial do IBGE.";
-  }
-  return "";
 }
 
 export function iniciarSecoes({ manifesto, territorioPorId, definirEstado, obterEstado }) {
@@ -293,9 +283,6 @@ export function iniciarSecoes({ manifesto, territorioPorId, definirEstado, obter
     const cartoes = await Promise.all(CARTOES.map((c) => montarCartao(c, estado, territorio)));
     if (minhaRodada !== rodada) return;
     $("cartoes").replaceChildren(...cartoes);
-    $("nota-cartoes").textContent = estado.s === "total"
-      ? ""
-      : notaDenominador2025("estimado_proporcao_2024");
   }
 
   /* Evolução */
@@ -342,26 +329,14 @@ export function iniciarSecoes({ manifesto, territorioPorId, definirEstado, obter
       });
     }
 
-    const notas = [];
-    if (substituido) notas.push(`Este indicador não tem detalhe municipal. Mostrando o total de ${efetivo.nome}.`);
-    if (estado.m === "absoluto" && alvos.length === 1) {
-      notas.push("Valores absolutos de territórios de tamanhos diferentes não se comparam no mesmo eixo. Escolha a taxa para comparar com Santa Catarina e o Brasil.");
-    }
-    if (estado.m === "taxa") {
-      const pontos2025 = series.flatMap((s) => s.pontos).filter((p) => p.ano === 2025);
-      const tipos2025 = new Set(pontos2025.map((p) => p.tipoDenominador).filter(Boolean));
-      if (tipos2025.has("estimado_proporcao_2024")) notas.push(notaDenominador2025("estimado_proporcao_2024"));
-      else if (tipos2025.has("publicado")) notas.push(notaDenominador2025("publicado"));
-      else notas.push("Este indicador não possui taxa de 2025 com período anual completo.");
-    }
-    if (efetivo.tipo === "municipio") {
-      notas.push("Pontos vazados indicam anos com menos de 5 casos: a taxa oscila muito em municípios pequenos.");
-    }
+    // Chave curta das marcas do gráfico; as ressalvas de cada fonte ficam em Dados e métodos.
+    const chave = [];
+    if (substituido) chave.push(`Sem detalhe municipal: mostrando ${efetivo.nome}`);
     if (series.some((s) => s.pontos.some((p) => p.situacao !== "consolidado"))) {
-      notas.push("Trechos tracejados: 2025 é preliminar e 2026 é parcial, até agosto.");
+      chave.push("Tracejado: 2025 preliminar, 2026 até agosto");
     }
-    notas.push(ind.ressalva);
-    $("notas-grafico").replaceChildren(...notas.map((n) => tag("li", "", n)));
+    if (series.some((s) => s.pontos.some((p) => p.oco))) chave.push("Ponto vazado: ano com menos de 5 casos");
+    $("chave-grafico").replaceChildren(...chave.map((texto) => tag("li", "", texto)));
 
     desenharTabela(comDados, estado, ind);
   }
@@ -437,11 +412,6 @@ export function iniciarSecoes({ manifesto, territorioPorId, definirEstado, obter
     const [tabela, malha] = await Promise.all([dados.mapa(estado.i), dados.malha()]);
     if (minhaRodada !== rodada) return;
     const base = tabela.filter((linha) => linha.ano === ano && linha.sexo === estado.s);
-    const nota2025 = ano === 2025
-      ? notaDenominador2025(base.find((linha) => linha.taxa != null)?.tipoDenominador)
-      : "";
-    aviso.hidden = !nota2025;
-    aviso.textContent = nota2025;
     const linhas = base.map((linha) => janelaMapa === "3a"
       ? { ...linha, valor: linha.valor3a, taxa: linha.taxa3a, suficiente: linha.suficiente3a }
       : linha);
@@ -512,7 +482,6 @@ export function iniciarSecoes({ manifesto, territorioPorId, definirEstado, obter
       $("resumo-comparacao").replaceChildren(tag("p", "chart-empty", "Este indicador não possui taxa para o ano selecionado."));
       $("barras-comparacao").replaceChildren();
       $("tabela-comparacao").replaceChildren();
-      $("nota-comparacao").textContent = "Escolha outro ano para realizar a comparação.";
       return;
     }
     const ufs = linhas.filter((linha) => linha.nivel_territorial === "uf");
@@ -585,10 +554,6 @@ export function iniciarSecoes({ manifesto, territorioPorId, definirEstado, obter
     }
     tabela.append(thead, corpo);
     $("tabela-comparacao").replaceChildren(tabela);
-    const nota2025 = ano === 2025
-      ? notaDenominador2025(linhas.find((linha) => linha.taxa != null)?.tipo_denominador)
-      : "";
-    $("nota-comparacao").textContent = `Taxa por 100 mil. A taxa Brasil usa o total nacional e sua população. A mediana representa o ponto central das 27 taxas estaduais. ${nota2025} ${ind.ressalva}`.trim();
   }
 
   function barraIdade(rotulo, sc, br, maximo) {
@@ -770,7 +735,6 @@ export function iniciarSecoes({ manifesto, territorioPorId, definirEstado, obter
       else painel.append(tag("p", "chart-empty", "Sem taxa consolidada."));
       if (recente) painel.append(tag("p", "women-recent", `${recente.ano}: ${fmtInteiro.format(recente.valor)} ${ind.unidade}, ${recente.situacao}`));
       if (substituido) painel.append(tag("p", "card-flag", "Sem detalhe municipal. Mostrando Santa Catarina."));
-      painel.append(tag("p", "small", ind.ressalva));
       return painel;
       })),
       dados.serie(dados.SC, "sim_agressao", "feminino"),
@@ -884,10 +848,10 @@ export function iniciarSecoes({ manifesto, territorioPorId, definirEstado, obter
       corpo.append(tr);
     }
     tabela.append(thead, corpo);
-    const nota = tag("p", "small", territorio.tipo === "municipio"
-      ? `A série mensal não identifica município. Mostrando Santa Catarina para ${territorio.nome}.`
-      : "Série mensal de Santa Catarina. Taxas não são usadas porque 2025 e 2026 não têm denominador populacional compatível.");
-    $("tabela-monitoramento").replaceChildren(tabela, nota);
+    const aviso = territorio.tipo === "municipio"
+      ? [tag("p", "card-flag", `A série mensal não identifica município. Mostrando Santa Catarina para ${territorio.nome}.`)]
+      : [];
+    $("tabela-monitoramento").replaceChildren(tabela, ...aviso);
   }
 
   async function atualizar(estado) {
@@ -910,6 +874,34 @@ export function iniciarSecoes({ manifesto, territorioPorId, definirEstado, obter
     }
   }
 
+  /* Dados e métodos: ressalvas de cada indicador, agrupadas por fonte. Textos iguais viram um item só. */
+  function desenharRessalvas() {
+    const grupos = new Map();
+    for (const ind of manifesto.indicadores) {
+      if (!ind.ressalva) continue;
+      if (!grupos.has(ind.fonte)) grupos.set(ind.fonte, new Map());
+      const porTexto = grupos.get(ind.fonte);
+      if (!porTexto.has(ind.ressalva)) porTexto.set(ind.ressalva, []);
+      porTexto.get(ind.ressalva).push(ind.rotulo);
+    }
+    const blocos = [...grupos].map(([fonte, porTexto]) => {
+      const bloco = tag("section", "ressalvas-fonte");
+      bloco.dataset.fonte = fonte.split(" ")[0];
+      const titulo = tag("h4", "", fonte);
+      const glifo = tag("span", "fonte-glyph");
+      glifo.setAttribute("aria-hidden", "true");
+      titulo.prepend(glifo);
+      const lista = document.createElement("dl");
+      for (const [texto, rotulos] of porTexto) {
+        lista.append(tag("dt", "", rotulos.join(", ")), tag("dd", "", texto));
+      }
+      bloco.append(titulo, lista);
+      return bloco;
+    });
+    $("lista-ressalvas").replaceChildren(...blocos);
+  }
+
+  desenharRessalvas();
   document.addEventListener("atlas:estado", (e) => atualizar(e.detail));
   matchMedia("(max-width: 599px)").addEventListener("change", () => atualizar(obterEstado()));
 }
