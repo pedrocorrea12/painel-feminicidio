@@ -2,7 +2,7 @@
 // Reagem ao evento "atlas:estado" disparado por app.js.
 
 import { criarDados } from "./dados.js?v=20261106c";
-import { fmtInteiro, fmtTaxa, graficoLinhas, mapaMunicipal, miniatura } from "./graficos.js?v=20261224b";
+import { fmtInteiro, fmtTaxa, graficoLinhas, mapaMunicipal, miniatura } from "./graficos.js?v=20261224c";
 
 const CARTOES = [
   { id: "sinesp_homicidio_doloso", titulo: "Homicídio doloso" },

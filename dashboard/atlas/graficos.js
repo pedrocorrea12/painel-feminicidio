@@ -185,7 +185,7 @@ export function graficoLinhas(container, series, opcoes) {
   const L = compacto ? 400 : 960;
   const A = compacto ? 270 : 300;
   // Rótulo de fim de linha: nome em caixa alta com o último valor. A margem direita cresce
-  // até caber o rótulo mais longo; no celular, nomes longos quebram em duas linhas.
+  // até caber o rótulo mais longo; no celular, rótulos longos quebram por palavra.
   const largura = medidor("700 16px", 1.06); // folga para o espaçamento entre letras
   const larguraEixo = medidor("500 15px", 1.04);
   const textoRotulo = (s) => `${s.nome.toUpperCase()} ${opcoes.formatoY(s.pontos[s.pontos.length - 1].y)}`;
@@ -203,8 +203,10 @@ export function graficoLinhas(container, series, opcoes) {
   const x0 = Math.min(...anos);
   const x1 = Math.max(...anos);
   const { topo, passo } = escalaNice(Math.max(...todos.map((p) => p.y)));
-  // Eixo sem casas decimais quando o valor é inteiro (30, não 30,0); passos fracionários com até 2 casas.
-  const fmtEixo = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
+  // Eixo sem casas decimais quando o valor é inteiro (30, não 30,0); passos fracionários com as
+  // casas que o passo pede (0,25 e 0,025 aparecem inteiros, sem arredondar).
+  const casas = Math.min(6, Math.max(0, -Math.floor(Math.log10(passo)) + 1));
+  const fmtEixo = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: casas });
   const marcas = [];
   for (let v = 0; v <= topo + passo / 2; v += passo) marcas.push(v);
   const e = Math.max(...marcas.map((v) => larguraEixo(fmtEixo.format(v)))) + 12;
