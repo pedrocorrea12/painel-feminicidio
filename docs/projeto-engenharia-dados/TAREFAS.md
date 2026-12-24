@@ -675,6 +675,18 @@ integração (ignorado pelo Git; não apagar nem versionar).
 - **Revisão independente do ajuste:** aprovada com duas ressalvas baixas, corrigidas pelo autor sem
   nova rodada: a regra que tira o fio da última linha de cards agora vale para qualquer número de
   cards (antes supunha múltiplos de 3), e este registro na Entrega.
+- **Bloco Evolução (pedido do dono, 24/12/2026):** era o último bloco no estilo antigo. Ganhou chapéu
+  e título condensado, as pílulas e o seletor das outras seções, notas sem marcadores e sem fio
+  lateral e a tabela com o botão +/−. No gráfico, o território escolhido fica em azul e mais grosso;
+  SC e Brasil ficam como referências em dois cinzas, no lugar do azul-marinho e do laranja antigos.
+  Conferido no desktop e em tela estreita, nos dois temas, com SC e com um município selecionados.
+- **Revisão independente do bloco Evolução:** a 1ª rodada reprovou por um achado médio (o texto do
+  Brasil, no rótulo e na dica, ficava em 3:1, abaixo do AA). Esse achado e quatro baixos foram
+  corrigidos: texto do Brasil no cinza de texto (6:1 ou mais), cinza próprio para SC no escuro, "+/−"
+  fora do nome acessível e remoção de duas regras sem efeito. A 2ª rodada aprovou com ressalvas
+  baixas. Uma delas foi corrigida sem nova rodada: um `content` de reserva para navegadores sem
+  suporte a texto alternativo em `content`. A outra fica registrada: no claro, os rótulos de SC e
+  do Brasil têm a mesma cor e se distinguem pelo nome.
 - **Pendente:** merge do PR #11 pelo dono, pois o PR altera o site publicado.
 
 ## T07 Demo profissional
