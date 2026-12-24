@@ -1,4 +1,4 @@
-@import url("fonts/fonts.css?v=20261202r");
+@import url("fonts/fonts.css?v=20261224a");
 
 :root {
   color-scheme: light;
@@ -88,13 +88,12 @@ a { color: var(--accent); }
 .edicao strong { color: var(--ink); font-weight: 600; }
 
 /* Barra fixa: menu de revista */
-.toolbar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--ink); }
+.toolbar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--line); }
 .toolbar-inner { min-height: 52px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .main-nav { display: flex; align-items: center; overflow-x: auto; scrollbar-width: none; min-width: 0; padding-block: .35rem; }
 .main-nav::-webkit-scrollbar { display: none; }
 .nav-link { position: relative; display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--muted); text-decoration: none; white-space: nowrap; font-family: var(--titulo); font-size: 1.02rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
-.nav-link + .nav-link { margin-left: 1.3em; }
-.nav-link + .nav-link::before { content: "\\" / ""; position: absolute; left: -.85em; color: var(--line-dark); font-weight: 400; }
+.nav-link + .nav-link { margin-left: 1.15em; }
 .nav-link:hover { color: var(--ink); }
 .nav-link[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-color: var(--azul); text-decoration-thickness: 3px; text-underline-offset: .45em; }
 
@@ -173,7 +172,7 @@ a { color: var(--accent); }
 .compact-field select { min-width: 8rem; }
 
 /* Abertura do Panorama (T30): título de revista e coluna "Como ler" */
-.abertura { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 2.5rem; padding-block: .6rem 1.9rem; border-bottom: 1px solid var(--ink); }
+.abertura { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: 2.5rem; padding-block: .6rem 1.9rem; }
 .chapeu { display: flex; align-items: center; gap: .65rem; margin: 0 0 .9rem; font-size: .72rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; }
 .chapeu::before { content: ""; width: 1.75rem; height: 3px; background: var(--azul); }
 #panorama-sc h1 { margin: 0; font-family: var(--titulo); font-size: clamp(3.2rem, 7.6vw, 7rem); font-weight: 700; line-height: .88; letter-spacing: -.005em; text-transform: uppercase; text-wrap: balance; }
@@ -204,16 +203,19 @@ a { color: var(--accent); }
 /* Indicadores: índice de revista com rótulo vertical */
 .indice { display: grid; grid-template-columns: 1.75rem minmax(0, 1fr); gap: 0 1.1rem; border-top: 5px solid var(--regua); }
 .indice-rotulo { margin: 0; padding-block: .9rem; align-self: start; writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--titulo); font-size: .95rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
-.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin-bottom: .75rem; }
-.card { display: flex; flex-direction: column; gap: .1rem; padding: 1rem 1.25rem 1.1rem; border: 0; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink); text-align: left; cursor: pointer; min-height: 0; box-shadow: none; }
-.card:nth-child(3n) { border-right: 0; }
-.card:hover, .card:focus-visible { background: linear-gradient(var(--azul), var(--azul)) top / 100% 3px no-repeat; }
-.card:hover .card-title { color: var(--azul); }
+.cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.5rem; margin-bottom: .75rem; }
+.card { display: flex; flex-direction: column; gap: .1rem; padding: 1rem 0 1.1rem; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink); text-align: left; cursor: pointer; min-height: 0; box-shadow: none; }
+@media (min-width: 761px) { .card:nth-last-child(-n+3) { border-bottom: 0; } }
+.card:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; }
+/* Só com mouse: no toque o :hover fica preso no card tocado. */
+@media (hover: hover) {
+  .card:hover .card-title { color: var(--azul); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; }
+}
 .card-source { display: flex; align-items: center; gap: .45rem; margin: 0; color: var(--muted); font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
 .card-title { margin: .6rem 0 .35rem; font-family: var(--titulo); font-weight: 700; font-size: 1.45rem; line-height: 1; letter-spacing: .01em; text-transform: uppercase; }
 .card-value { margin: 0; font-family: var(--titulo); font-size: 4.1rem; font-weight: 600; line-height: .92; letter-spacing: -.01em; }
 .card-year { margin: .35rem 0 0; color: var(--muted); font-size: .8rem; }
-.card-rate { margin: .75rem 0 0; padding-top: .55rem; border-top: 1px solid var(--line); color: var(--azul); font-family: var(--titulo); font-weight: 600; font-size: 1.1rem; letter-spacing: .02em; }
+.card-rate { margin: .9rem 0 0; color: var(--azul); font-family: var(--titulo); font-weight: 600; font-size: 1.1rem; letter-spacing: .02em; }
 .card-var { margin: 0; color: var(--muted); font-size: .78rem; }
 .card-flag { margin: .35rem 0 0; padding: .3rem 0 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .75rem; }
 .card-empty { color: var(--muted); }
@@ -538,7 +540,7 @@ a { color: var(--accent); }
 @media (max-width: 760px) {
   .notice { grid-template-columns: 1fr; gap: .2rem; }
   .select-field, .select-field select { width: 100%; min-width: 0; }
-  .card { min-height: 0; border-right: 0; border-bottom: 1px solid var(--line); }
+  .card { min-height: 0; border-bottom: 1px solid var(--line); }
   .card:last-child { border-bottom: 0; }
   .map-layout { grid-template-columns: 1fr; }
   .ranking-panel { position: static; }
@@ -557,8 +559,7 @@ a { color: var(--accent); }
 
 @media (min-width: 761px) and (max-width: 1200px) {
   .nav-link { font-size: .92rem; letter-spacing: .03em; }
-  .nav-link + .nav-link { margin-left: 1.05em; }
-  .nav-link + .nav-link::before { left: -.72em; }
+  .nav-link + .nav-link { margin-left: 1em; }
   .territory-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .main-nav { -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent); padding-right: 1.5rem; }
 }
@@ -647,7 +648,6 @@ a { color: var(--accent); }
   .indice { grid-template-columns: 1fr; }
   .indice-rotulo { writing-mode: horizontal-tb; transform: none; padding-block: .7rem 0; }
   .cards { grid-template-columns: 1fr; }
-  .card { border-right: 0; }
   .card:last-child { border-bottom: 0; }
   .card-value { font-size: 3.3rem; }
   .history-side .filter-row { display: grid; }
