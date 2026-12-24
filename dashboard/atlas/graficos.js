@@ -156,6 +156,24 @@ export function miniatura(pontos) {
   return svg;
 }
 
+/** Mede o texto na fonte do gráfico (Barlow Condensed): 700 16px nos rótulos, 500 15px no eixo. */
+function medidor(fonte, folga) {
+  const ctx = document.createElement("canvas").getContext("2d");
+  ctx.font = `${fonte} "Barlow Condensed", "Arial Narrow", sans-serif`;
+  return (texto) => ctx.measureText(texto).width * folga;
+}
+
+/** Quebra o texto em linhas de até `maximo` unidades, sem cortar palavras. */
+function quebrar(texto, maximo, largura) {
+  const linhas = [];
+  for (const palavra of texto.split(" ")) {
+    const atual = linhas.length ? `${linhas[linhas.length - 1]} ${palavra}` : palavra;
+    if (linhas.length && largura(atual) <= maximo) linhas[linhas.length - 1] = atual;
+    else linhas.push(palavra);
+  }
+  return linhas;
+}
+
 /**
  * Gráfico de linhas.
  * series: [{ id, nome, classe, pontos: [{ano, y, situacao, valor, taxa, oco}] }]
@@ -166,12 +184,33 @@ export function graficoLinhas(container, series, opcoes) {
   const compacto = window.innerWidth < 600;
   const L = compacto ? 400 : 960;
   const A = compacto ? 270 : 300;
-  const m = compacto ? { e: 44, d: 94, t: 14, b: 30 } : { e: 54, d: 132, t: 16, b: 34 };
+  // Rótulo de fim de linha: nome em caixa alta com o último valor. A margem direita cresce
+  // até caber o rótulo mais longo; no celular, rótulos longos quebram por palavra.
+  const largura = medidor("700 16px", 1.06); // folga para o espaçamento entre letras
+  const larguraEixo = medidor("500 15px", 1.04);
+  const textoRotulo = (s) => `${s.nome.toUpperCase()} ${opcoes.formatoY(s.pontos[s.pontos.length - 1].y)}`;
+  const comPontos = series.filter((s) => s.pontos.length);
+  const limite = L * (compacto ? 0.42 : 0.32) - 18; // largura máxima do rótulo
+  const umaLinha = Math.max(0, ...comPontos.map((s) => largura(textoRotulo(s))));
+  const quebrado = compacto && umaLinha > L * 0.3;
+  // No celular, o rótulo quebra por palavra (o valor fica na última linha, se couber).
+  const linhasDe = (s) => (quebrado ? quebrar(textoRotulo(s), L * 0.3, largura) : [textoRotulo(s)]);
+  const precisa = Math.max(0, ...comPontos.flatMap((s) => linhasDe(s).map(largura)));
+  const d = Math.max(compacto ? 60 : 90, Math.min(limite, precisa) + 18);
+
   const todos = series.flatMap((s) => s.pontos);
   const anos = todos.map((p) => p.ano);
   const x0 = Math.min(...anos);
   const x1 = Math.max(...anos);
   const { topo, passo } = escalaNice(Math.max(...todos.map((p) => p.y)));
+  // Eixo sem casas decimais quando o valor é inteiro (30, não 30,0); passos fracionários com as
+  // casas que o passo pede (0,25 e 0,025 aparecem inteiros, sem arredondar).
+  const casas = Math.min(6, Math.max(0, -Math.floor(Math.log10(passo)) + 1));
+  const fmtEixo = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: casas });
+  const marcas = [];
+  for (let v = 0; v <= topo + passo / 2; v += passo) marcas.push(v);
+  const e = Math.max(...marcas.map((v) => larguraEixo(fmtEixo.format(v)))) + 12;
+  const m = compacto ? { e, d, t: 14, b: 30 } : { e, d, t: 16, b: 34 };
   const X = (a) => m.e + ((a - x0) / (x1 - x0 || 1)) * (L - m.e - m.d);
   const Y = (y) => A - m.b - (y / topo) * (A - m.t - m.b);
 
@@ -180,11 +219,11 @@ export function graficoLinhas(container, series, opcoes) {
     "aria-label": opcoes.descricao,
   });
 
-  for (let v = 0; v <= topo + passo / 2; v += passo) {
+  for (const v of marcas) {
     svg.append(
       el("line", { x1: m.e, x2: L - m.d, y1: Y(v), y2: Y(v), class: "grid" }),
       Object.assign(el("text", { x: m.e - 8, y: Y(v) + 4, class: "tick", "text-anchor": "end" }), {
-        textContent: opcoes.formatoY(v),
+        textContent: fmtEixo.format(v),
       }),
     );
   }
@@ -212,7 +251,8 @@ export function graficoLinhas(container, series, opcoes) {
         }),
       );
     }
-    for (const p of validos) {
+    // Só os anos com poucos casos ganham ponto (vazado); os demais ficam na linha.
+    for (const p of validos.filter((q) => q.oco)) {
       svg.append(
         el("circle", {
           cx: X(p.ano), cy: Y(p.y), r: 3.6,
@@ -221,14 +261,28 @@ export function graficoLinhas(container, series, opcoes) {
       );
     }
     const fim = validos[validos.length - 1];
-    rotulosFim.push({ nome: s.nome, classe: s.classe, x: X(fim.ano) + 9, y: Y(fim.y) });
+    rotulosFim.push({ linhas: linhasDe(s), classe: s.classe, x: X(fim.ano) + 9, y: Y(fim.y) });
   }
+  const entrelinha = 16;
   rotulosFim.sort((a, b) => a.y - b.y);
   for (let i = 1; i < rotulosFim.length; i++) {
-    if (rotulosFim[i].y - rotulosFim[i - 1].y < 15) rotulosFim[i].y = rotulosFim[i - 1].y + 15;
+    const minimo = rotulosFim[i - 1].y + rotulosFim[i - 1].linhas.length * entrelinha + 1;
+    if (rotulosFim[i].y < minimo) rotulosFim[i].y = minimo;
+  }
+  // Se a pilha passou do eixo, sobe os rótulos de baixo para cima.
+  let teto = A - m.b - 4;
+  for (let i = rotulosFim.length - 1; i >= 0; i--) {
+    const r = rotulosFim[i];
+    const maximo = teto - (r.linhas.length - 1) * entrelinha;
+    if (r.y > maximo) r.y = maximo;
+    teto = r.y - entrelinha - 1;
   }
   for (const r of rotulosFim) {
-    svg.append(Object.assign(el("text", { x: r.x, y: r.y + 4, class: `rotulo ${r.classe}` }), { textContent: r.nome }));
+    const texto = el("text", { x: r.x, y: r.y + 4, class: `rotulo ${r.classe}` });
+    r.linhas.forEach((linha, i) => {
+      texto.append(Object.assign(el("tspan", { x: r.x, dy: i ? entrelinha : 0 }), { textContent: linha }));
+    });
+    svg.append(texto);
   }
 
   const guia = el("line", { y1: m.t, y2: A - m.b, class: "guia", visibility: "hidden" });

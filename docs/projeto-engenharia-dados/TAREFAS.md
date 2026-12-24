@@ -36,6 +36,7 @@ Backlog de origem: `README.md` desta pasta (entregas 1 a 8).
 | T27 | Resumo do Gate C com evidências (`docs/projeto-engenharia-dados/gate-c.md`) e teto de 2 rodadas de revisão para tarefas só de documentação (regra 9 do `AGENTS.md`) | Claude | tarefa/t27-resumo-gate-c | integrada | pedido do dono em 17/11/2026 |
 | T28 | Registrar o custo observado da AWS e a decisão sobre o e-mail nos metadados Git | Claude | tarefa/t28-custo-observado | integrada | T27; leitura do dono |
 | T29 | Registrar a confirmação do Gate C e liberar a T07 | Claude | tarefa/t29-gate-c-confirmado | em revisão | T28; confirmação do dono |
+| T30 | Redesign visual do site público `dashboard/atlas` (tokens, tipografia, grid modular, acessibilidade) | Claude | tarefa/t30-redesign-site | em revisão | pedido do dono em 17/11/2026 |
 | T06 | Laboratório AWS (entrega 7) | Claude | tarefa/t06-aws | integrada (parcial) | T12, estimativa de custo, aprovação do dono |
 | T07 | Demo profissional (entrega 8) | Codex (`executor-tarefa`) | tarefa/t07-demo | aprovada | Gate C confirmado em 17/11/2026 |
 
@@ -616,6 +617,110 @@ integração (ignorado pelo Git; não apagar nem versionar).
   de autoria; as inconsistências foram corrigidas neste commit, e o PR será integrado por squash
   para que o commit anterior com `Co-Authored-By` não entre no histórico da `develope`.
 - **Pendente:** segunda rodada curta de revisão, CI verde e merge.
+
+## T30 Redesign visual do site público
+
+- **Dono:** Claude (sessão de design). **Branch:** `tarefa/t30-redesign-site`, a partir da `develope`.
+  **Arquivos permitidos:** `dashboard/atlas/index.html`, `styles.css`, `app.js`, `secoes.js`,
+  `graficos.js`, `dados.js` (somente apresentação, sem tocar em números ou na lógica de dados),
+  `dashboard/atlas/fonts/` e novos assets visuais (SVG) em `dashboard/atlas/`, mais esta linha e seção.
+- **Escopo:** sistema visual coerente (paleta em tokens, tipografia com hierarquia forte, grid modular,
+  setas/ícones e padrões geométricos discretos, componentes consistentes), inspirado na identidade de
+  telejornal do Telefe Noticias (Behance), adaptado ao tema sensível: tom sério, WCAG AA, responsivo.
+- **Não altera:** `dashboard/atlas/data`, `dashboard/atlas/downloads`, `data/gold`, `pipeline/`, `infra/`,
+  `.github/`, nem os números publicados.
+- **Fluxo:** proposta curta ao dono antes de implementar; revisão independente; o merge fica com o dono,
+  pois o PR altera o site publicado.
+- **Direção aprovada (17/11/2026):** "dossiê de dados em formato de revista", síntese de três
+  referências do Behance: Envasando la noticia (base preto e branco, grade rígida, fios em vez de
+  caixas), Dispositivo de noticias (título condensado em caixa alta, coluna lateral "Como ler",
+  frase-chave grifada, rótulo vertical) e Telefe Noticias (três círculos das fontes, setas, pílulas,
+  um único azul usado só em dado e ação). A primeira proposta, com faixas azuis, foi descartada.
+- **Validação por partes:** cada peça é mostrada ao dono antes da seguinte. Ordem: abertura do
+  Panorama; mapa de Municípios; demais seções.
+- **Entrega:** as sete seções (Panorama, Municípios, Comparar, Desigualdades, Mulheres,
+  Monitoramento, Dados e métodos) e o rodapé seguem o formato de revista, cada uma validada pelo
+  dono antes da seguinte. Padrões comuns: cabeçalho de seção com chapéu, título condensado e linha
+  fina; frase-chave grifada; números-índice; filete grosso no topo de cada bloco em vez de caixas;
+  círculos das fontes (SIM cheio, SINAN vazado, Sinesp meio cheio); pílulas e seletores
+  compartilhados. Em Comparar, as barras ganharam a linha de referência do Brasil e a posição no
+  ranking; nos painéis de Mulheres, o atributo `data-fonte` liga o painel ao círculo da fonte. Só
+  apresentação: nenhum número, arquivo de dados ou lógica de cálculo foi alterado.
+- **Ajustes sem rodada própria de validação:** navegação entre 761 e 1200px com fonte menor e
+  esmaecimento na borda (o item "Monitoramento" era cortado a 1024px); no modo escuro, os tokens
+  `--regua` e `--barra-neutra` suavizam os filetes grossos e as barras neutras, que ficavam claros
+  demais; a Barlow Condensed (OFL 1.1, repositório `jpt/barlow`, pesos 500, 600 e 700) passou a ser
+  servida de `dashboard/atlas/fonts/`, com a licença em `barlow-OFL.txt`, e o site deixou de chamar
+  o Google Fonts.
+- **Verificação:** pytest e Ruff verdes a cada commit; telas conferidas no desktop, em 1024px e em 390px
+  no tema claro; o tema escuro foi conferido seção a seção no desktop.
+- **Ressalva de autoria:** o commit `9b2bb51` traz a linha `Co-Authored-By`, contra a regra 5; o
+  histórico não foi reescrito e o PR pode ser integrado por squash, como na T29.
+- **Pedidos:** nenhum.
+- **Revisão independente (1ª rodada):** aprovada com ressalvas: escopo, apresentação, contraste,
+  fontes (SHA-256 idêntico ao `jpt/barlow`) e Entrega conferidos; pytest (130) e Ruff verdes. Três
+  achados baixos, corrigidos pelo autor: a linha do Brasil em Comparar some quando não há taxa BR
+  (classe `sem-ref`); as barras invertidas entre as fontes no cabeçalho ficam fora da leitura de tela
+  (`aria-hidden`); a barra de idade encolhe para o número caber (em 390px, um valor transbordava
+  em dois indicadores do SINAN; depois da correção, nenhum).
+- **Revisão independente (2ª rodada):** aprovada; os três achados foram dados como resolvidos.
+  Pendência registrada (baixa): perto do valor máximo, em telas estreitas, a barra de idade encolhe
+  para o número caber e deixa de ser estritamente proporcional; o número continua ao lado da barra.
+- **Ajuste pedido pelo dono depois da 2ª rodada (24/12/2026):** menos linhas de separação. O menu
+  perdeu as barras invertidas e o fio sob a barra fixa ficou claro; o Panorama perdeu o fio sob a
+  abertura; os cards perderam as divisórias verticais, o fio entre número e taxa e o fio da última
+  linha. O destaque azul do card vale só com mouse, porque no toque o `:hover` ficava preso. Os
+  minigráficos de linha foram mantidos, a pedido do dono. Conferido no desktop, em 1024px, em 900px e
+  em 390px, nos temas claro e escuro.
+- **Revisão independente do ajuste:** aprovada com duas ressalvas baixas, corrigidas pelo autor sem
+  nova rodada: a regra que tira o fio da última linha de cards agora vale para qualquer número de
+  cards (antes supunha múltiplos de 3), e este registro na Entrega.
+- **Bloco Evolução (pedido do dono, 24/12/2026):** era o último bloco no estilo antigo. Ganhou chapéu
+  e título condensado, as pílulas e o seletor das outras seções, notas sem marcadores e sem fio
+  lateral e a tabela com o botão +/−. No gráfico, o território escolhido fica em azul e mais grosso;
+  SC e Brasil ficam como referências em dois cinzas, no lugar do azul-marinho e do laranja antigos.
+  Conferido no desktop e em tela estreita, nos dois temas, com SC e com um município selecionados.
+- **Revisão independente do bloco Evolução:** a 1ª rodada reprovou por um achado médio (o texto do
+  Brasil, no rótulo e na dica, ficava em 3:1, abaixo do AA). Esse achado e quatro baixos foram
+  corrigidos: texto do Brasil no cinza de texto (6:1 ou mais), cinza próprio para SC no escuro, "+/−"
+  fora do nome acessível e remoção de duas regras sem efeito. A 2ª rodada aprovou com ressalvas
+  baixas. Uma delas foi corrigida sem nova rodada: um `content` de reserva para navegadores sem
+  suporte a texto alternativo em `content`. A outra fica registrada: no claro, os rótulos de SC e
+  do Brasil têm a mesma cor e se distinguem pelo nome.
+- **Escolhas do dono na prancha de comparação (24/12/2026):**
+  - chapéus sem o traço azul;
+  - textos de apoio (ano, variação, detalhes, legendas, rodapé) na fonte dos títulos, em preto;
+  - todas as notas fora das seções: as duas instrucionais saíram, e as ressalvas foram para
+    Dados e métodos, nos blocos de cada fonte e numa lista "Ressalvas por indicador" gerada do
+    manifesto e agrupada por fonte;
+  - no gráfico de linhas, texto na fonte dos títulos, eixo sem decimais, sem pontos (só o ponto
+    vazado dos anos com menos de 5 casos) e nome em caixa alta com o último valor no fim da linha;
+  - uma chave curta abaixo do gráfico explica o tracejado, o ponto vazado, o valor absoluto e a
+    falta de detalhe municipal, só quando aparecem.
+  A margem do gráfico se ajusta aos rótulos, e no celular os rótulos longos quebram por palavra.
+  Conferido no desktop, em 1024 e em 390 px, nos dois temas.
+- **Revisão independente das escolhas:**
+  - A 1ª rodada reprovou por um achado médio: a explicação do valor absoluto tinha sumido. Ele foi
+    corrigido junto com seis baixos: o critério do último ano consolidado e a população oficial das
+    UFs em 2025, levados a Dados e métodos; a especificidade da data do cabeçalho; nomes longos
+    cortados no celular; a margem esquerda do eixo; e CSS morto.
+  - A 2ª rodada aprovou com ressalvas baixas. Duas foram corrigidas sem nova rodada: as casas
+    decimais do eixo agora seguem o passo (0,025 não vira 0,03), e um comentário ficou atualizado.
+  - Fica registrada uma ressalva estética: no celular, um rótulo pode quebrar um pouco antes do
+    necessário.
+- **Cor de destaque (escolha do dono em 24/12/2026):** o azul deu lugar ao roxo, a cor das
+  campanhas contra a violência à mulher. A escolha foi feita numa prancha com cinco cores sobre o
+  site real. Onde as entradas anteriores falam em "azul", vale agora o roxo: claro #6b21a8, escuro
+  #c8a2f2. Mudaram junto o fundo do realce e a escala do mapa, nos dois temas. As variáveis agora
+  se chamam `--destaque` e `--destaque-marca`.
+- **Revisão independente da cor:** aprovada com ressalvas baixas.
+  - A renomeação está completa e não há `var()` indefinido.
+  - Tudo passa no AA. O destaque tem 8,3:1 no claro e 8,5:1 no escuro.
+  - A escala do mapa ficou monotônica e equivalente à antiga.
+  - Uma ressalva foi resolvida neste registro: a Entrega ainda falava em azul.
+  - Fica pendente um problema que já existia: o contorno do município selecionado quase some
+    sobre a classe mais forte do mapa (1,3:1 no claro e 1,1:1 no escuro).
+- **Pendente:** merge do PR #11 pelo dono, pois o PR altera o site publicado.
 
 ## T07 Demo profissional
 
