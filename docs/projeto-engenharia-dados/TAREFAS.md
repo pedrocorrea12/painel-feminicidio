@@ -666,7 +666,16 @@ integração (ignorado pelo Git; não apagar nem versionar).
 - **Revisão independente (2ª rodada):** aprovada; os três achados foram dados como resolvidos.
   Pendência registrada (baixa): perto do valor máximo, em telas estreitas, a barra de idade encolhe
   para o número caber e deixa de ser estritamente proporcional; o número continua ao lado da barra.
-- **Pendente:** PR para `develope` e merge pelo dono, pois o PR altera o site publicado.
+- **Ajuste pedido pelo dono depois da 2ª rodada (24/12/2026):** menos linhas de separação. O menu
+  perdeu as barras invertidas e o fio sob a barra fixa ficou claro; o Panorama perdeu o fio sob a
+  abertura; os cards perderam as divisórias verticais, o fio entre número e taxa e o fio da última
+  linha. O destaque azul do card vale só com mouse, porque no toque o `:hover` ficava preso. Os
+  minigráficos de linha foram mantidos, a pedido do dono. Conferido no desktop, em 1024px, em 900px e
+  em 390px, nos temas claro e escuro.
+- **Revisão independente do ajuste:** aprovada com duas ressalvas baixas, corrigidas pelo autor sem
+  nova rodada: a regra que tira o fio da última linha de cards agora vale para qualquer número de
+  cards (antes supunha múltiplos de 3), e este registro na Entrega.
+- **Pendente:** merge do PR #11 pelo dono, pois o PR altera o site publicado.
 
 ## T07 Demo profissional
 
