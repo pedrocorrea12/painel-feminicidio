@@ -1,4 +1,4 @@
-@import url("fonts/fonts.css?v=20261224b");
+@import url("fonts/fonts.css?v=20261224e");
 
 :root {
   color-scheme: light;
@@ -224,6 +224,26 @@ a { color: var(--accent); }
 .spark-line { stroke: var(--ink); stroke-width: 1.6; stroke-linejoin: round; stroke-linecap: round; }
 .spark-dot { fill: var(--azul); }
 
+/* Evolução (T30): mesmo vocabulário das outras seções; território escolhido no azul. */
+#evolucao { --serie-a: var(--azul); --serie-b: var(--muted); --serie-c: #858f9b; margin-top: 2.6rem; padding: 1rem 0 0; border-top: 5px solid var(--regua); }
+/* O território escolhido manda: azul e mais grosso. SC e Brasil são referências em dois cinzas. */
+:root[data-tema="escuro"] #evolucao { --serie-c: var(--barra-neutra); }
+#evolucao .chart .serie.s-a { stroke-width: 2.75; }
+#evolucao .chart .serie:is(.s-b, .s-c) { stroke-width: 1.75; }
+#evolucao h2 { margin: 0 0 1.2rem; font-family: var(--titulo); font-size: clamp(1.9rem, 3vw, 2.6rem); font-weight: 700; line-height: .95; text-transform: uppercase; }
+#evolucao .chart-title { margin: 0 0 .5rem; font-family: var(--titulo); font-size: 1.2rem; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+#evolucao .history-layout { gap: 2.5rem; }
+#evolucao .history-side { padding-left: 0; border-left: 0; }
+#evolucao .history-side .filter-row { gap: 1rem; }
+#evolucao .chart-notes { margin-top: 1.2rem; padding: 0; list-style: none; font-size: .8rem; line-height: 1.45; }
+#evolucao .chart-notes li { margin: 0; }
+#evolucao .chart-notes li + li { margin-top: .55rem; }
+#evolucao .table-details summary { display: inline-flex; align-items: center; gap: .5rem; margin-top: .4rem; list-style: none; font-family: var(--titulo); font-size: .95rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+#evolucao .table-details summary::-webkit-details-marker { display: none; }
+#evolucao .table-details summary::after { content: "+"; display: grid; place-items: center; width: 1.3rem; height: 1.3rem; border: 1.5px solid currentColor; border-radius: 50%; font-size: .9rem; line-height: 1; }
+#evolucao .table-details[open] summary::after { content: "−"; }
+#evolucao .table-details summary:hover { color: var(--azul); }
+
 /* Gráfico */
 .chart-title { margin: .45rem 0 .35rem; font-family: var(--display); font-weight: 600; font-size: 1rem; }
 .chart-wrap { min-height: 8rem; }
@@ -306,13 +326,13 @@ a { color: var(--accent); }
 .secao-cabeca .section-dek { max-width: 46em; margin: .9rem 0 0; color: var(--ink); font-size: 1.05rem; }
 
 /* Pílulas em tinta nas seções já migradas */
-:is(#municipios, #comparar, #monitoramento) .segmented { gap: .35rem; border: 0; background: transparent; overflow: visible; }
-:is(#municipios, #comparar, #monitoramento) .segmented button { padding: .3rem .95rem; border: 1.5px solid var(--regua); border-radius: 999px; font-family: var(--titulo); font-size: .95rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
-:is(#municipios, #comparar, #monitoramento) .segmented button:last-child { border-right: 1.5px solid var(--regua); }
-:is(#municipios, #comparar, #monitoramento) .segmented button:hover { background: transparent; color: var(--azul); border-color: var(--azul); }
-:is(#municipios, #comparar, #monitoramento) .segmented button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-:is(#municipios, #comparar, #monitoramento) .select-field > span { font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
-:is(#municipios, #comparar, #monitoramento) .select-field select { padding-inline: 0; border-bottom: 2px solid var(--ink); background: transparent; font-size: .95rem; }
+:is(#municipios, #comparar, #monitoramento, #evolucao) .segmented { gap: .35rem; border: 0; background: transparent; overflow: visible; }
+:is(#municipios, #comparar, #monitoramento, #evolucao) .segmented button { padding: .3rem .95rem; border: 1.5px solid var(--regua); border-radius: 999px; font-family: var(--titulo); font-size: .95rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+:is(#municipios, #comparar, #monitoramento, #evolucao) .segmented button:last-child { border-right: 1.5px solid var(--regua); }
+:is(#municipios, #comparar, #monitoramento, #evolucao) .segmented button:hover { background: transparent; color: var(--azul); border-color: var(--azul); }
+:is(#municipios, #comparar, #monitoramento, #evolucao) .segmented button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+:is(#municipios, #comparar, #monitoramento, #evolucao) .select-field > span { font-size: .68rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+:is(#municipios, #comparar, #monitoramento, #evolucao) .select-field select { padding-inline: 0; border-bottom: 2px solid var(--ink); background: transparent; font-size: .95rem; }
 
 /* Comparação */
 .comparison-controls, .monitor-controls { display: flex; flex-wrap: wrap; align-items: end; gap: .8rem 1.1rem; margin-bottom: 1.2rem; }
