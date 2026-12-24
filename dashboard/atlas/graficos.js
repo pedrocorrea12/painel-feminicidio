@@ -156,11 +156,22 @@ export function miniatura(pontos) {
   return svg;
 }
 
-/** Mede o texto na fonte dos rótulos do gráfico (Barlow Condensed 700, 16px). */
-function medidorRotulo() {
+/** Mede o texto na fonte do gráfico (Barlow Condensed): 700 16px nos rótulos, 500 15px no eixo. */
+function medidor(fonte, folga) {
   const ctx = document.createElement("canvas").getContext("2d");
-  ctx.font = '700 16px "Barlow Condensed", "Arial Narrow", sans-serif';
-  return (texto) => ctx.measureText(texto).width * 1.06; // folga para o espaçamento entre letras
+  ctx.font = `${fonte} "Barlow Condensed", "Arial Narrow", sans-serif`;
+  return (texto) => ctx.measureText(texto).width * folga;
+}
+
+/** Quebra o texto em linhas de até `maximo` unidades, sem cortar palavras. */
+function quebrar(texto, maximo, largura) {
+  const linhas = [];
+  for (const palavra of texto.split(" ")) {
+    const atual = linhas.length ? `${linhas[linhas.length - 1]} ${palavra}` : palavra;
+    if (linhas.length && largura(atual) <= maximo) linhas[linhas.length - 1] = atual;
+    else linhas.push(palavra);
+  }
+  return linhas;
 }
 
 /**
@@ -175,23 +186,29 @@ export function graficoLinhas(container, series, opcoes) {
   const A = compacto ? 270 : 300;
   // Rótulo de fim de linha: nome em caixa alta com o último valor. A margem direita cresce
   // até caber o rótulo mais longo; no celular, nomes longos quebram em duas linhas.
-  const rotulos = series.filter((s) => s.pontos.length).map((s) => ({
-    nome: s.nome.toUpperCase(),
-    valor: opcoes.formatoY(s.pontos[s.pontos.length - 1].y),
-  }));
-  const largura = medidorRotulo();
-  const umaLinha = Math.max(0, ...rotulos.map((r) => largura(`${r.nome} ${r.valor}`)));
-  const duasLinhas = compacto && umaLinha > L * 0.3;
-  const precisa = duasLinhas
-    ? Math.max(0, ...rotulos.map((r) => Math.max(largura(r.nome), largura(r.valor))))
-    : umaLinha;
-  const d = Math.min(L * (compacto ? 0.42 : 0.32), Math.max(compacto ? 60 : 90, precisa + 16));
-  const m = compacto ? { e: 34, d, t: 14, b: 30 } : { e: 44, d, t: 16, b: 34 };
+  const largura = medidor("700 16px", 1.06); // folga para o espaçamento entre letras
+  const larguraEixo = medidor("500 15px", 1.04);
+  const textoRotulo = (s) => `${s.nome.toUpperCase()} ${opcoes.formatoY(s.pontos[s.pontos.length - 1].y)}`;
+  const comPontos = series.filter((s) => s.pontos.length);
+  const limite = L * (compacto ? 0.42 : 0.32) - 18; // largura máxima do rótulo
+  const umaLinha = Math.max(0, ...comPontos.map((s) => largura(textoRotulo(s))));
+  const quebrado = compacto && umaLinha > L * 0.3;
+  // No celular, o rótulo quebra por palavra (o valor fica na última linha, se couber).
+  const linhasDe = (s) => (quebrado ? quebrar(textoRotulo(s), L * 0.3, largura) : [textoRotulo(s)]);
+  const precisa = Math.max(0, ...comPontos.flatMap((s) => linhasDe(s).map(largura)));
+  const d = Math.max(compacto ? 60 : 90, Math.min(limite, precisa) + 18);
+
   const todos = series.flatMap((s) => s.pontos);
   const anos = todos.map((p) => p.ano);
   const x0 = Math.min(...anos);
   const x1 = Math.max(...anos);
   const { topo, passo } = escalaNice(Math.max(...todos.map((p) => p.y)));
+  // Eixo sem casas decimais quando o valor é inteiro (30, não 30,0); passos fracionários com até 2 casas.
+  const fmtEixo = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 2 });
+  const marcas = [];
+  for (let v = 0; v <= topo + passo / 2; v += passo) marcas.push(v);
+  const e = Math.max(...marcas.map((v) => larguraEixo(fmtEixo.format(v)))) + 12;
+  const m = compacto ? { e, d, t: 14, b: 30 } : { e, d, t: 16, b: 34 };
   const X = (a) => m.e + ((a - x0) / (x1 - x0 || 1)) * (L - m.e - m.d);
   const Y = (y) => A - m.b - (y / topo) * (A - m.t - m.b);
 
@@ -200,12 +217,11 @@ export function graficoLinhas(container, series, opcoes) {
     "aria-label": opcoes.descricao,
   });
 
-  for (let v = 0; v <= topo + passo / 2; v += passo) {
+  for (const v of marcas) {
     svg.append(
       el("line", { x1: m.e, x2: L - m.d, y1: Y(v), y2: Y(v), class: "grid" }),
       Object.assign(el("text", { x: m.e - 8, y: Y(v) + 4, class: "tick", "text-anchor": "end" }), {
-        // Eixo sem casas decimais quando o valor é inteiro (30, não 30,0).
-        textContent: Number.isInteger(v) ? fmtInteiro.format(v) : opcoes.formatoY(v),
+        textContent: fmtEixo.format(v),
       }),
     );
   }
@@ -243,9 +259,7 @@ export function graficoLinhas(container, series, opcoes) {
       );
     }
     const fim = validos[validos.length - 1];
-    const nome = s.nome.toUpperCase();
-    const valor = opcoes.formatoY(fim.y);
-    rotulosFim.push({ linhas: duasLinhas ? [nome, valor] : [`${nome} ${valor}`], classe: s.classe, x: X(fim.ano) + 9, y: Y(fim.y) });
+    rotulosFim.push({ linhas: linhasDe(s), classe: s.classe, x: X(fim.ano) + 9, y: Y(fim.y) });
   }
   const entrelinha = 16;
   rotulosFim.sort((a, b) => a.y - b.y);

@@ -2,7 +2,7 @@
 // Reagem ao evento "atlas:estado" disparado por app.js.
 
 import { criarDados } from "./dados.js?v=20261106c";
-import { fmtInteiro, fmtTaxa, graficoLinhas, mapaMunicipal, miniatura } from "./graficos.js?v=20261224a";
+import { fmtInteiro, fmtTaxa, graficoLinhas, mapaMunicipal, miniatura } from "./graficos.js?v=20261224b";
 
 const CARTOES = [
   { id: "sinesp_homicidio_doloso", titulo: "Homicídio doloso" },
@@ -332,6 +332,9 @@ export function iniciarSecoes({ manifesto, territorioPorId, definirEstado, obter
     // Chave curta das marcas do gráfico; as ressalvas de cada fonte ficam em Dados e métodos.
     const chave = [];
     if (substituido) chave.push(`Sem detalhe municipal: mostrando ${efetivo.nome}`);
+    if (estado.m === "absoluto" && alvos.length === 1) {
+      chave.push("Valor absoluto: só o território escolhido. Para comparar, use a taxa");
+    }
     if (series.some((s) => s.pontos.some((p) => p.situacao !== "consolidado"))) {
       chave.push("Tracejado: 2025 preliminar, 2026 até agosto");
     }

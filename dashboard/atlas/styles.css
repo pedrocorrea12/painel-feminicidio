@@ -1,4 +1,4 @@
-@import url("fonts/fonts.css?v=20261224h");
+@import url("fonts/fonts.css?v=20261224i");
 
 :root {
   color-scheme: light;
@@ -603,7 +603,6 @@ a { color: var(--accent); }
 #mulheres .women-value { font-family: var(--titulo); font-size: clamp(3rem, 4.4vw, 4.1rem); font-weight: 700; line-height: .9; font-variant-numeric: tabular-nums; }
 #mulheres .women-rate { margin: .5rem 0 0; font-size: .9rem; }
 #mulheres .women-recent { margin: .7rem 0 0; padding-top: .5rem; border-top: 1px solid var(--line); color: var(--azul); font-size: .82rem; }
-#mulheres .nota-mulheres { margin: 1rem 0 0; padding-top: .7rem; border-top: 1px solid var(--line); }
 #mulheres .women-analysis-grid { gap: 3rem; margin-top: 2.6rem; }
 #mulheres .women-analysis-card { padding-top: .7rem; border-top: 5px solid var(--regua); }
 #mulheres .panel-number { font-family: var(--titulo); font-size: 1rem; font-weight: 600; letter-spacing: .06em; color: var(--muted); }
@@ -634,7 +633,6 @@ a { color: var(--accent); }
   #mulheres .women-panel, #mulheres .women-panel + .women-panel { padding: .9rem 0 1rem; border-left: 0; border-bottom: 1px solid var(--line); }
   #mulheres .women-panel h3 { min-height: 0; }
   #mulheres .classification-row { grid-template-columns: 2.6rem 1fr 3.4rem; gap: .6rem; }
-  #mulheres .nota-mulheres { padding-top: 0; border-top: 0; }
   #mulheres .women-attempt-table th, #mulheres .women-attempt-table td { white-space: normal; }
   #mulheres .women-attempt-table thead th { letter-spacing: .06em; vertical-align: bottom; }
 }
@@ -680,10 +678,10 @@ a { color: var(--accent); }
 #dados-metodos .ressalvas-fonte dd { margin: .15rem 0 .9rem; font-size: .9rem; line-height: 1.5; }
 @media (max-width: 760px) { #dados-metodos #lista-ressalvas { grid-template-columns: 1fr; } }
 
-/* Textos de apoio na fonte dos títulos, em preto (escolha do dono em 24/12/2026). Os ids empatam
-   a especificidade com as regras de cada seção, e esta vem depois. */
-:is(#panorama-sc, #municipios, #comparar, #desigualdades, #mulheres, #monitoramento, .site-header, .site-footer) :is(.edicao, .card-year, .card-var, .card-flag, .card-empty, .chart-empty, .como-ler dd, .summary-detail, .analysis-note, .analysis-dek, .age-legend, .comparison-ref-legend, .ranking-count, .classification-row small, .map-notice, .rodape-texto) { color: var(--ink); font-family: var(--titulo); font-size: .98rem; font-weight: 500; letter-spacing: .01em; line-height: 1.3; }
-:is(#panorama-sc, .site-header) .edicao { font-size: .9rem; }
+/* Textos de apoio na fonte dos títulos, em preto (escolha do dono em 24/12/2026). O id dá a
+   especificidade para vencer as regras de cada seção (#secao .classe), e esta vem depois. */
+:is(#panorama-sc, #municipios, #comparar, #desigualdades, #mulheres, #monitoramento, .site-footer) :is(.card-year, .card-var, .card-flag, .card-empty, .chart-empty, .como-ler dd, .summary-detail, .analysis-note, .analysis-dek, .age-legend, .comparison-ref-legend, .ranking-count, .classification-row small, .map-notice, .rodape-texto) { color: var(--ink); font-family: var(--titulo); font-size: .98rem; font-weight: 500; letter-spacing: .01em; line-height: 1.3; }
+.site-header .edicao { color: var(--ink); font-family: var(--titulo); font-size: .9rem; font-weight: 500; letter-spacing: .01em; }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
