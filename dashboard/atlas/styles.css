@@ -1,4 +1,4 @@
-@import url("fonts/fonts.css?v=20261224a");
+@import url("fonts/fonts.css?v=20261224b");
 
 :root {
   color-scheme: light;
@@ -205,7 +205,8 @@ a { color: var(--accent); }
 .indice-rotulo { margin: 0; padding-block: .9rem; align-self: start; writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--titulo); font-size: .95rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
 .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 2.5rem; margin-bottom: .75rem; }
 .card { display: flex; flex-direction: column; gap: .1rem; padding: 1rem 0 1.1rem; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--ink); text-align: left; cursor: pointer; min-height: 0; box-shadow: none; }
-@media (min-width: 761px) { .card:nth-last-child(-n+3) { border-bottom: 0; } }
+/* Última linha da grade de 3 colunas, qualquer que seja o número de cards. */
+@media (min-width: 761px) { .card:nth-child(3n+1):nth-last-child(-n+3), .card:nth-child(3n+1):nth-last-child(-n+3) ~ .card { border-bottom: 0; } }
 .card:focus-visible { outline: 3px solid var(--azul); outline-offset: 4px; }
 /* Só com mouse: no toque o :hover fica preso no card tocado. */
 @media (hover: hover) {
